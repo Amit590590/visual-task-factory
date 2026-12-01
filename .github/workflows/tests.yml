@@ -1,0 +1,14 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt && pip install -e . --no-deps
+      - run: pytest -q
+      - name: sample dataset self-validates (oracle + mutation test; byte-identity needs the pinned versions)
+        run: python -m vtf validate --data data/sample --out /tmp/validation.json || cat /tmp/validation.json

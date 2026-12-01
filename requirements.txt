@@ -1,0 +1,7 @@
+# exact versions used to build the committed datasets (byte-identical regeneration needs the same rasterisers)
+numpy==2.5.5
+matplotlib==3.11.2
+pillow==13.0.0
+scipy==1.18.1
+google-genai==3.6.1
+pytest==9.2.0

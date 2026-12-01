@@ -1,0 +1,225 @@
+{
+  "n_tasks": 252,
+  "families": {
+    "bar": {
+      "n": 36,
+      "qtypes": {
+        "argmax": 9,
+        "argmin": 9,
+        "value_read": 6,
+        "compare": 6,
+        "count_above": 6
+      },
+      "difficulties": {
+        "easy": 12,
+        "medium": 12,
+        "hard": 12
+      },
+      "unique_images": 36,
+      "unique_questions": 19,
+      "mean_pairwise_ahash_dist": 52.8,
+      "min_pairwise_ahash_dist": 4,
+      "distinct_answers": 25,
+      "choice_answer_position_hist": {
+        "0": 12,
+        "1": 4,
+        "2": 1,
+        "3": 2,
+        "4": 2,
+        "5": 1,
+        "6": 1,
+        "7": 1
+      }
+    },
+    "line": {
+      "n": 36,
+      "qtypes": {
+        "argmax": 9,
+        "value_read": 9,
+        "trend": 9,
+        "count_rises": 9
+      },
+      "difficulties": {
+        "easy": 12,
+        "medium": 12,
+        "hard": 12
+      },
+      "unique_images": 36,
+      "unique_questions": 21,
+      "mean_pairwise_ahash_dist": 56.4,
+      "min_pairwise_ahash_dist": 3,
+      "distinct_answers": 24,
+      "choice_answer_position_hist": {
+        "0": 8,
+        "1": 6,
+        "4": 1,
+        "10": 1,
+        "13": 2
+      }
+    },
+    "pie": {
+      "n": 36,
+      "qtypes": {
+        "largest": 9,
+        "smallest": 9,
+        "percent_read": 9,
+        "compare": 9
+      },
+      "difficulties": {
+        "easy": 12,
+        "medium": 12,
+        "hard": 12
+      },
+      "unique_images": 36,
+      "unique_questions": 17,
+      "mean_pairwise_ahash_dist": 28.0,
+      "min_pairwise_ahash_dist": 0,
+      "distinct_answers": 20,
+      "choice_answer_position_hist": {
+        "0": 6,
+        "1": 6,
+        "2": 8,
+        "3": 4,
+        "5": 1,
+        "7": 2
+      }
+    },
+    "clock": {
+      "n": 36,
+      "qtypes": {
+        "read_time": 36
+      },
+      "difficulties": {
+        "easy": 12,
+        "medium": 12,
+        "hard": 12
+      },
+      "unique_images": 36,
+      "unique_questions": 1,
+      "mean_pairwise_ahash_dist": 37.3,
+      "min_pairwise_ahash_dist": 6,
+      "distinct_answers": 35,
+      "choice_answer_position_hist": {}
+    },
+    "table": {
+      "n": 36,
+      "qtypes": {
+        "lookup": 12,
+        "argmax_col": 12,
+        "count_gt": 12
+      },
+      "difficulties": {
+        "easy": 12,
+        "medium": 12,
+        "hard": 12
+      },
+      "unique_images": 36,
+      "unique_questions": 29,
+      "mean_pairwise_ahash_dist": 81.1,
+      "min_pairwise_ahash_dist": 5,
+      "distinct_answers": 27,
+      "choice_answer_position_hist": {
+        "0": 3,
+        "1": 2,
+        "2": 3,
+        "4": 2,
+        "6": 1,
+        "8": 1
+      }
+    },
+    "count": {
+      "n": 36,
+      "qtypes": {
+        "count_color_shape": 9,
+        "count_shape": 9,
+        "count_color": 9,
+        "count_total": 9
+      },
+      "difficulties": {
+        "easy": 12,
+        "medium": 12,
+        "hard": 12
+      },
+      "unique_images": 36,
+      "unique_questions": 16,
+      "mean_pairwise_ahash_dist": 81.2,
+      "min_pairwise_ahash_dist": 34,
+      "distinct_answers": 12,
+      "choice_answer_position_hist": {}
+    },
+    "spatial": {
+      "n": 36,
+      "qtypes": {
+        "left_of": 9,
+        "above": 9,
+        "extreme": 9,
+        "nearest": 9
+      },
+      "difficulties": {
+        "easy": 12,
+        "medium": 12,
+        "hard": 12
+      },
+      "unique_images": 36,
+      "unique_questions": 30,
+      "mean_pairwise_ahash_dist": 55.7,
+      "min_pairwise_ahash_dist": 20,
+      "distinct_answers": 12,
+      "choice_answer_position_hist": {
+        "0": 10,
+        "1": 19,
+        "2": 4,
+        "3": 2,
+        "4": 1
+      }
+    }
+  },
+  "generation": {
+    "seed": 2026,
+    "n_per_family_difficulty": 12,
+    "attempts": {
+      "bar": 49,
+      "line": 48,
+      "pie": 38,
+      "clock": 37,
+      "table": 37,
+      "count": 36,
+      "spatial": 45
+    },
+    "rejections": {
+      "bar": {
+        "bar:no-room": 13
+      },
+      "line": {
+        "ambiguous:trend": 4,
+        "ambiguous:argmax": 5,
+        "line:occluded-vertices": 2,
+        "line:value-not-visible": 1
+      },
+      "pie": {
+        "duplicate": 2
+      },
+      "clock": {
+        "clock:hands-overlap": 1
+      },
+      "table": {
+        "ambiguous:count_gt": 1
+      },
+      "count": {},
+      "spatial": {
+        "ambiguous:left_of": 1,
+        "ambiguous:extreme": 3,
+        "ambiguous:nearest": 5
+      }
+    },
+    "acceptance_rate": {
+      "bar": 0.735,
+      "line": 0.75,
+      "pie": 0.947,
+      "clock": 0.973,
+      "table": 0.973,
+      "count": 1.0,
+      "spatial": 0.8
+    }
+  }
+}

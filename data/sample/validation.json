@@ -1,0 +1,23 @@
+{
+  "n": 42,
+  "reproducible": 42,
+  "file_hash_ok": 42,
+  "oracle_pass": 42,
+  "mutation_caught": 42,
+  "failures": [],
+  "mutation_by_qtype": {
+    "bar/argmax": "3/3",
+    "bar/argmin": "3/3",
+    "clock/read_time": "6/6",
+    "count/count_color_shape": "3/3",
+    "count/count_shape": "3/3",
+    "line/argmax": "3/3",
+    "line/value_read": "3/3",
+    "pie/largest": "3/3",
+    "pie/smallest": "3/3",
+    "spatial/above": "3/3",
+    "spatial/left_of": "3/3",
+    "table/argmax_col": "3/3",
+    "table/lookup": "3/3"
+  }
+}
