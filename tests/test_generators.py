@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 from vtf import families  # noqa: F401
-from vtf.core import DIFFICULTIES, REGISTRY, Rejected, derive_seed
+from vtf.core import ALL_DIFFICULTIES, REGISTRY, Rejected, derive_seed
 from vtf.dataset import build, diversity_stats, make_task, mutate, validate
 
 FAMS = sorted(REGISTRY)
@@ -25,7 +25,7 @@ def test_registry_has_all_families():
 
 
 @pytest.mark.parametrize("fam", FAMS)
-@pytest.mark.parametrize("diff", DIFFICULTIES)
+@pytest.mark.parametrize("diff", ALL_DIFFICULTIES)
 def test_every_qtype_generates_and_validates(fam, diff):
     for qt in REGISTRY[fam].qtypes:
         task, img, _ = _first_valid(fam, diff, qt)

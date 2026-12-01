@@ -101,6 +101,7 @@ COUNT_PRESETS = {
     "easy": dict(n=(3, 6), n_colors=2, r=(26, 34), clutter=0, noise=0),
     "medium": dict(n=(8, 13), n_colors=3, r=(16, 30), clutter=4, noise=6),
     "hard": dict(n=(16, 26), n_colors=5, r=(10, 26), clutter=12, noise=12),
+    "extreme": dict(n=(30, 42), n_colors=6, r=(8, 18), clutter=20, noise=16),
 }
 
 
@@ -179,6 +180,7 @@ SPATIAL_PRESETS = {
     "easy": dict(n=3, margin=90, similar=False, noise=0, r=(28, 36)),
     "medium": dict(n=5, margin=45, similar=False, noise=4, r=(22, 32)),
     "hard": dict(n=7, margin=18, similar=True, noise=8, r=(16, 26)),
+    "extreme": dict(n=9, margin=8, similar=True, noise=10, r=(12, 20)),
 }
 
 

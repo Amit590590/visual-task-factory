@@ -14,7 +14,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-from .core import DIFFICULTIES  # noqa: E402
+from .core import ALL_DIFFICULTIES  # noqa: E402
+
+DIFFICULTIES = ALL_DIFFICULTIES
 
 
 def wilson(k, n, z=1.96):
@@ -64,6 +66,8 @@ def _knob_slices(rs):
 
 
 def summarise(rs):
+    global DIFFICULTIES
+    DIFFICULTIES = tuple(d for d in ALL_DIFFICULTIES if any(r["difficulty"] == d for r in rs))
     fams = sorted({r["family"] for r in rs})
     s = {"overall": _acc(rs), "by_family": {}, "by_difficulty": {}, "by_family_difficulty": {}, "by_qtype": {},
          "failure_modes": {}, "knob_effects": {}, "models_used": dict(Counter(r["model"] for r in rs)),
@@ -108,12 +112,12 @@ def _charts(s, base, outdir, title):
                    for d in DIFFICULTIES] for f in fams])
     fig, ax = plt.subplots(figsize=(5, 0.5 * len(fams) + 1.2), dpi=110)
     im = ax.imshow(M, cmap="RdYlGn", vmin=0, vmax=100, aspect="auto")
-    ax.set_xticks(range(3))
+    ax.set_xticks(range(len(DIFFICULTIES)))
     ax.set_xticklabels(DIFFICULTIES)
     ax.set_yticks(range(len(fams)))
     ax.set_yticklabels(fams)
     for i in range(len(fams)):
-        for j in range(3):
+        for j in range(len(DIFFICULTIES)):
             if not np.isnan(M[i, j]):
                 ax.text(j, i, f"{M[i, j]:.0f}", ha="center", va="center", fontsize=9)
     ax.set_title("Accuracy % by family x difficulty")
@@ -133,7 +137,8 @@ def _charts(s, base, outdir, title):
         bottom += v
     ax.set_ylabel("# wrong answers")
     ax.set_title("Failure modes by family")
-    ax.legend(fontsize=7, ncol=3)
+    if modes:
+        ax.legend(fontsize=7, ncol=3)
     fig.tight_layout()
     paths["failures"] = "charts/failure_modes.png"
     fig.savefig(os.path.join(outdir, paths["failures"]))
@@ -163,14 +168,16 @@ def rescore(rs, data_dir):
             r["correct"], r["failure_mode"] = False, "api_error"
             continue
         v = verify(tasks[r["task_id"]].answer, r["raw"])
+        if isinstance(v.parsed, float) and v.parsed.is_integer():
+            v.parsed = int(v.parsed)
         r["correct"], r["failure_mode"], r["parsed"], r["abs_error"] = v.correct, v.failure_mode, v.parsed, v.error
     return rs
 
 
 def build_report(data_dir, run, baseline_run=None, n_fail_examples=2):
     rs = rescore(load(run), data_dir)
-    s = summarise(rs)
     base = summarise(rescore(load(baseline_run), data_dir)) if baseline_run else None
+    s = summarise(rs)  # last call fixes the difficulty columns to this run's
     s["baseline"] = {"run": baseline_run, "overall": base["overall"], "by_family": base["by_family"]} if base else None
     for name in ("dataset_stats.json", "validation.json"):
         p = os.path.join(data_dir, name)
@@ -185,15 +192,15 @@ def build_report(data_dir, run, baseline_run=None, n_fail_examples=2):
     ex = []
     for f in s["by_family"]:
         wrong = [r for r in rs if r["family"] == f and not r["correct"] and r["failure_mode"] != "api_error"]
-        wrong.sort(key=lambda r: DIFFICULTIES.index(r["difficulty"]))
+        wrong.sort(key=lambda r: -DIFFICULTIES.index(r["difficulty"]))
         picked, seen = [], set()
-        for r in wrong:
-            if r["qtype"] in seen and len(wrong) > n_fail_examples:
-                continue
-            picked.append(r)
-            seen.add(r["qtype"])
-            if len(picked) == n_fail_examples:
-                break
+        for r in wrong:  # prefer distinct question types, hardest tier first
+            if r["qtype"] not in seen and len(picked) < n_fail_examples:
+                picked.append(r)
+                seen.add(r["qtype"])
+        for r in wrong:  # then fill up, hardest first
+            if len(picked) < n_fail_examples and r not in picked:
+                picked.append(r)
         for r in picked:
             dst = os.path.join("failures", os.path.basename(r["image"]))
             src = os.path.join(data_dir, r["image"])
@@ -225,8 +232,8 @@ def _markdown(s, charts):
     L.append(f"**Overall accuracy: {_pct(s['overall'])}**, 95% CI {s['overall']['ci95']}" +
              (f"; random baseline {_pct(s['baseline']['overall'])}" if s.get("baseline") else ""))
     L += ["", f"![by family]({charts['by_family']})", "", "## Accuracy by family and difficulty", "",
-          "| family | easy | medium | hard | all |" + (" random |" if s.get("baseline") else ""),
-          "|---|---|---|---|---|" + ("---|" if s.get("baseline") else "")]
+          "| family | " + " | ".join(DIFFICULTIES) + " | all |" + (" random |" if s.get("baseline") else ""),
+          "|---|" + "---|" * (len(DIFFICULTIES) + 1) + ("---|" if s.get("baseline") else "")]
     for f in s["by_family"]:
         row = f"| {f} | " + " | ".join(_pct(s["by_family_difficulty"][f][d]) for d in DIFFICULTIES) + f" | **{_pct(s['by_family'][f])}** |"
         if s.get("baseline"):

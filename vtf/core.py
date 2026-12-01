@@ -11,7 +11,8 @@ from typing import Any, Callable
 import numpy as np
 from PIL import Image
 
-DIFFICULTIES = ("easy", "medium", "hard")
+DIFFICULTIES = ("easy", "medium", "hard")  # default tiers
+ALL_DIFFICULTIES = DIFFICULTIES + ("extreme",)  # optional stress tier
 IMG_FORMAT = "PNG"
 
 _FONT_DIR = None

@@ -1928,280 +1928,300 @@
   },
   "example_failures": [
     {
-      "task_id": "bar-easy-0001",
+      "task_id": "bar-hard-0001",
       "family": "bar",
-      "difficulty": "easy",
+      "difficulty": "hard",
       "qtype": "argmin",
       "question": "Which product has the lowest value in this bar chart?",
-      "truth": "Apple",
-      "parsed": "Plum",
+      "truth": "Apricot",
+      "parsed": "Pear",
       "failure_mode": "wrong_choice",
       "model": "random",
       "knobs": {
-        "n_bars": 4,
-        "gap_frac": 0.1736,
-        "gap_units": 16,
-        "label_rotation": 0,
-        "gridlines": true,
-        "same_color": false,
-        "horizontal": false
+        "n_bars": 14,
+        "gap_frac": 0.0266,
+        "gap_units": 2,
+        "label_rotation": 90,
+        "gridlines": false,
+        "same_color": true,
+        "horizontal": true
       },
-      "image": "failures/bar-easy-0001.png",
-      "reasoning_tail": "ANSWER: Plum"
+      "image": "failures/bar-hard-0001.png",
+      "reasoning_tail": "ANSWER: Pear"
     },
     {
-      "task_id": "bar-easy-0004",
+      "task_id": "bar-hard-0000",
       "family": "bar",
-      "difficulty": "easy",
-      "qtype": "count_above",
-      "question": "How many bars have a value greater than 54?",
-      "truth": 2,
-      "parsed": 11.0,
-      "failure_mode": "wrong_value",
+      "difficulty": "hard",
+      "qtype": "argmax",
+      "question": "Which product has the highest value in this bar chart?",
+      "truth": "Grape",
+      "parsed": "Pear",
+      "failure_mode": "wrong_choice",
       "model": "random",
       "knobs": {
-        "n_bars": 5,
-        "gap_frac": 0.1611,
-        "gap_units": 11,
-        "label_rotation": 0,
-        "gridlines": true,
-        "same_color": false,
-        "horizontal": false
+        "n_bars": 10,
+        "gap_frac": 0.0245,
+        "gap_units": 1,
+        "label_rotation": 60,
+        "gridlines": false,
+        "same_color": true,
+        "horizontal": true
       },
-      "image": "failures/bar-easy-0004.png",
-      "reasoning_tail": "ANSWER: 11"
+      "image": "failures/bar-hard-0000.png",
+      "reasoning_tail": "ANSWER: Pear"
     },
     {
-      "task_id": "clock-easy-0001",
+      "task_id": "clock-hard-0001",
       "family": "clock",
-      "difficulty": "easy",
+      "difficulty": "hard",
       "qtype": "read_time",
       "question": "What time does this analog clock show?",
-      "truth": "12:30",
-      "parsed": "10:15",
+      "truth": "6:30",
+      "parsed": "1:09",
       "failure_mode": "wrong_value",
       "model": "random",
       "knobs": {
-        "numerals": "all",
-        "minute_ticks": true,
-        "second_hand": false,
-        "minute_step": 5,
-        "hand_length_ratio": 0.61
+        "numerals": "none",
+        "minute_ticks": false,
+        "second_hand": true,
+        "minute_step": 1,
+        "hand_length_ratio": 0.79
       },
-      "image": "failures/clock-easy-0001.png",
-      "reasoning_tail": "ANSWER: 10:15"
+      "image": "failures/clock-hard-0001.png",
+      "reasoning_tail": "ANSWER: 1:09"
     },
     {
-      "task_id": "count-easy-0000",
+      "task_id": "clock-hard-0000",
+      "family": "clock",
+      "difficulty": "hard",
+      "qtype": "read_time",
+      "question": "What time does this analog clock show?",
+      "truth": "5:52",
+      "parsed": "9:09",
+      "failure_mode": "wrong_value",
+      "model": "random",
+      "knobs": {
+        "numerals": "none",
+        "minute_ticks": false,
+        "second_hand": true,
+        "minute_step": 1,
+        "hand_length_ratio": 0.79
+      },
+      "image": "failures/clock-hard-0000.png",
+      "reasoning_tail": "ANSWER: 9:09"
+    },
+    {
+      "task_id": "count-hard-0000",
       "family": "count",
-      "difficulty": "easy",
+      "difficulty": "hard",
       "qtype": "count_color_shape",
-      "question": "How many pink stars are in the image?",
-      "truth": 3,
-      "parsed": 4.0,
-      "failure_mode": "off_by_one",
-      "model": "random",
-      "knobs": {
-        "n_objects": 3,
-        "n_colors": 2,
-        "size_range": [
-          26,
-          34
-        ],
-        "clutter_lines": 0,
-        "noise_sigma": 0
-      },
-      "image": "failures/count-easy-0000.png",
-      "reasoning_tail": "ANSWER: 4"
-    },
-    {
-      "task_id": "count-easy-0001",
-      "family": "count",
-      "difficulty": "easy",
-      "qtype": "count_shape",
-      "question": "How many stars are in the image (any colour)?",
+      "question": "How many brown circles are in the image?",
       "truth": 1,
-      "parsed": 3.0,
-      "failure_mode": "near_miss",
+      "parsed": 12,
+      "failure_mode": "wrong_value",
       "model": "random",
       "knobs": {
-        "n_objects": 4,
-        "n_colors": 2,
+        "n_objects": 25,
+        "n_colors": 5,
         "size_range": [
-          26,
-          34
+          10,
+          26
         ],
-        "clutter_lines": 0,
-        "noise_sigma": 0
+        "clutter_lines": 12,
+        "noise_sigma": 12
       },
-      "image": "failures/count-easy-0001.png",
-      "reasoning_tail": "ANSWER: 3"
+      "image": "failures/count-hard-0000.png",
+      "reasoning_tail": "ANSWER: 12"
     },
     {
-      "task_id": "line-easy-0002",
+      "task_id": "count-hard-0001",
+      "family": "count",
+      "difficulty": "hard",
+      "qtype": "count_shape",
+      "question": "How many squares are in the image (any colour)?",
+      "truth": 3,
+      "parsed": 6,
+      "failure_mode": "wrong_value",
+      "model": "random",
+      "knobs": {
+        "n_objects": 21,
+        "n_colors": 5,
+        "size_range": [
+          10,
+          26
+        ],
+        "clutter_lines": 12,
+        "noise_sigma": 12
+      },
+      "image": "failures/count-hard-0001.png",
+      "reasoning_tail": "ANSWER: 6"
+    },
+    {
+      "task_id": "line-hard-0000",
       "family": "line",
-      "difficulty": "easy",
+      "difficulty": "hard",
+      "qtype": "argmax",
+      "question": "In which year does the South series reach its highest value?",
+      "truth": "2013",
+      "parsed": "2009",
+      "failure_mode": "wrong_choice",
+      "model": "random",
+      "knobs": {
+        "n_points": 14,
+        "n_series": 3,
+        "min_step": 3,
+        "markers": false,
+        "gridlines": false,
+        "peak_gap": 3
+      },
+      "image": "failures/line-hard-0000.png",
+      "reasoning_tail": "ANSWER: 2009"
+    },
+    {
+      "task_id": "line-hard-0002",
+      "family": "line",
+      "difficulty": "hard",
       "qtype": "trend",
-      "question": "Overall, is the line increasing or decreasing from the first year to the last?",
+      "question": "Overall, is the South series increasing or decreasing from the first year to the last?",
       "truth": "decreasing",
       "parsed": "increasing",
       "failure_mode": "wrong_choice",
       "model": "random",
       "knobs": {
-        "n_points": 5,
-        "n_series": 1,
-        "min_step": 8,
-        "markers": true,
-        "gridlines": true,
-        "peak_gap": 10
+        "n_points": 15,
+        "n_series": 3,
+        "min_step": 3,
+        "markers": false,
+        "gridlines": false,
+        "peak_gap": 3
       },
-      "image": "failures/line-easy-0002.png",
+      "image": "failures/line-hard-0002.png",
       "reasoning_tail": "ANSWER: increasing"
     },
     {
-      "task_id": "line-easy-0001",
-      "family": "line",
-      "difficulty": "easy",
-      "qtype": "value_read",
-      "question": "What is the value of the line in 1998?",
-      "truth": 73,
-      "parsed": 65.6831911103396,
-      "failure_mode": "near_miss",
+      "task_id": "pie-hard-0000",
+      "family": "pie",
+      "difficulty": "hard",
+      "qtype": "largest",
+      "question": "Which category has the largest slice of the pie?",
+      "truth": "Grape",
+      "parsed": "Lemon",
+      "failure_mode": "wrong_choice",
       "model": "random",
       "knobs": {
-        "n_points": 5,
-        "n_series": 1,
-        "min_step": 8,
-        "markers": true,
-        "gridlines": true,
-        "peak_gap": 10
+        "n_slices": 8,
+        "gap_pp": 3,
+        "label_mode": "legend",
+        "similar_colors": true,
+        "start_angle": 265.2
       },
-      "image": "failures/line-easy-0001.png",
-      "reasoning_tail": "ANSWER: 65.6831911103396"
+      "image": "failures/pie-hard-0000.png",
+      "reasoning_tail": "ANSWER: Lemon"
     },
     {
-      "task_id": "pie-easy-0002",
+      "task_id": "pie-hard-0001",
       "family": "pie",
-      "difficulty": "easy",
-      "qtype": "percent_read",
-      "question": "Approximately what percentage of the pie is Plum?",
-      "truth": 50,
-      "parsed": 93.06715254717164,
-      "failure_mode": "wrong_value",
-      "model": "random",
-      "knobs": {
-        "n_slices": 4,
-        "gap_pp": 14,
-        "label_mode": "pct",
-        "similar_colors": false,
-        "start_angle": 27.9
-      },
-      "image": "failures/pie-easy-0002.png",
-      "reasoning_tail": "ANSWER: 93.06715254717164"
-    },
-    {
-      "task_id": "pie-easy-0001",
-      "family": "pie",
-      "difficulty": "easy",
+      "difficulty": "hard",
       "qtype": "smallest",
       "question": "Which category has the smallest slice of the pie?",
-      "truth": "Plum",
-      "parsed": "Apricot",
+      "truth": "Papaya",
+      "parsed": "Melon",
       "failure_mode": "wrong_choice",
       "model": "random",
       "knobs": {
-        "n_slices": 3,
-        "gap_pp": 10,
-        "label_mode": "pct",
-        "similar_colors": false,
-        "start_angle": 329.3
+        "n_slices": 8,
+        "gap_pp": 3,
+        "label_mode": "legend",
+        "similar_colors": true,
+        "start_angle": 9.7
       },
-      "image": "failures/pie-easy-0001.png",
-      "reasoning_tail": "ANSWER: Apricot"
+      "image": "failures/pie-hard-0001.png",
+      "reasoning_tail": "ANSWER: Melon"
     },
     {
-      "task_id": "spatial-easy-0000",
+      "task_id": "spatial-hard-0000",
       "family": "spatial",
-      "difficulty": "easy",
+      "difficulty": "hard",
       "qtype": "left_of",
-      "question": "Is the blue square to the left of the black square?",
-      "truth": "no",
-      "parsed": "yes",
+      "question": "Is the light blue square to the left of the red square?",
+      "truth": "yes",
+      "parsed": "no",
       "failure_mode": "wrong_choice",
       "model": "random",
       "knobs": {
-        "n_objects": 3,
-        "min_margin_px": 90,
-        "similar_colors": false,
-        "noise_sigma": 0
+        "n_objects": 7,
+        "min_margin_px": 18,
+        "similar_colors": true,
+        "noise_sigma": 8
       },
-      "image": "failures/spatial-easy-0000.png",
-      "reasoning_tail": "ANSWER: yes"
+      "image": "failures/spatial-hard-0000.png",
+      "reasoning_tail": "ANSWER: no"
     },
     {
-      "task_id": "spatial-easy-0002",
+      "task_id": "spatial-hard-0002",
       "family": "spatial",
-      "difficulty": "easy",
+      "difficulty": "hard",
       "qtype": "extreme",
       "question": "What is the colour of the rightmost object?",
-      "truth": "black",
+      "truth": "dark blue",
       "parsed": "red",
       "failure_mode": "wrong_choice",
       "model": "random",
       "knobs": {
-        "n_objects": 3,
-        "min_margin_px": 90,
-        "similar_colors": false,
-        "noise_sigma": 0
+        "n_objects": 7,
+        "min_margin_px": 18,
+        "similar_colors": true,
+        "noise_sigma": 8
       },
-      "image": "failures/spatial-easy-0002.png",
+      "image": "failures/spatial-hard-0002.png",
       "reasoning_tail": "ANSWER: red"
     },
     {
-      "task_id": "table-easy-0000",
+      "task_id": "table-hard-0000",
       "family": "table",
-      "difficulty": "easy",
+      "difficulty": "hard",
       "qtype": "lookup",
-      "question": "In the table, what is the Visitors value for Jaipur?",
-      "truth": 30,
-      "parsed": 11.0,
+      "question": "In the table, what is the Rating value for Jaipur?",
+      "truth": 1936,
+      "parsed": 9,
       "failure_mode": "wrong_value",
       "model": "random",
       "knobs": {
-        "n_rows": 4,
-        "n_cols": 2,
-        "font_px": 20,
-        "digits": 2,
-        "rotation_deg": 0.0,
-        "blur": 0.0,
-        "noise_sigma": 0,
-        "zebra": false
+        "n_rows": 11,
+        "n_cols": 5,
+        "font_px": 11,
+        "digits": 4,
+        "rotation_deg": -0.97,
+        "blur": 0.7,
+        "noise_sigma": 8,
+        "zebra": true
       },
-      "image": "failures/table-easy-0000.png",
-      "reasoning_tail": "ANSWER: 11"
+      "image": "failures/table-hard-0000.png",
+      "reasoning_tail": "ANSWER: 9"
     },
     {
-      "task_id": "table-easy-0001",
+      "task_id": "table-hard-0001",
       "family": "table",
-      "difficulty": "easy",
+      "difficulty": "hard",
       "qtype": "argmax_col",
-      "question": "Which city has the highest Orders?",
-      "truth": "Delhi",
-      "parsed": "Shimla",
+      "question": "Which city has the highest Revenue?",
+      "truth": "Shimla",
+      "parsed": "Patna",
       "failure_mode": "wrong_choice",
       "model": "random",
       "knobs": {
-        "n_rows": 3,
-        "n_cols": 3,
-        "font_px": 20,
-        "digits": 2,
-        "rotation_deg": 0.0,
-        "blur": 0.0,
-        "noise_sigma": 0,
-        "zebra": false
+        "n_rows": 10,
+        "n_cols": 5,
+        "font_px": 11,
+        "digits": 4,
+        "rotation_deg": -5.03,
+        "blur": 0.7,
+        "noise_sigma": 8,
+        "zebra": true
       },
-      "image": "failures/table-easy-0001.png",
-      "reasoning_tail": "ANSWER: Shimla"
+      "image": "failures/table-hard-0001.png",
+      "reasoning_tail": "ANSWER: Patna"
     }
   ]
 }

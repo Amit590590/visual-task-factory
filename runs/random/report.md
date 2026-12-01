@@ -97,109 +97,117 @@ Models answering: `random` x252; API errors: 0; median latency - s.
 
 ## Example failures
 
-### bar-easy-0001 (argmin, wrong_choice)
+### bar-hard-0001 (argmin, wrong_choice)
 
-![bar-easy-0001](failures/bar-easy-0001.png)
+![bar-hard-0001](failures/bar-hard-0001.png)
 
 - Q: Which product has the lowest value in this bar chart?
-- Ground truth: `Apple` | model (random): `Plum`
-- Knobs: `{"n_bars": 4, "gap_frac": 0.1736, "gap_units": 16, "label_rotation": 0, "gridlines": true, "same_color": false, "horizontal": false}`
+- Ground truth: `Apricot` | model (random): `Pear`
+- Knobs: `{"n_bars": 14, "gap_frac": 0.0266, "gap_units": 2, "label_rotation": 90, "gridlines": false, "same_color": true, "horizontal": true}`
 
-### bar-easy-0004 (count_above, wrong_value)
+### bar-hard-0000 (argmax, wrong_choice)
 
-![bar-easy-0004](failures/bar-easy-0004.png)
+![bar-hard-0000](failures/bar-hard-0000.png)
 
-- Q: How many bars have a value greater than 54?
-- Ground truth: `2` | model (random): `11.0`
-- Knobs: `{"n_bars": 5, "gap_frac": 0.1611, "gap_units": 11, "label_rotation": 0, "gridlines": true, "same_color": false, "horizontal": false}`
+- Q: Which product has the highest value in this bar chart?
+- Ground truth: `Grape` | model (random): `Pear`
+- Knobs: `{"n_bars": 10, "gap_frac": 0.0245, "gap_units": 1, "label_rotation": 60, "gridlines": false, "same_color": true, "horizontal": true}`
 
-### clock-easy-0001 (read_time, wrong_value)
+### clock-hard-0001 (read_time, wrong_value)
 
-![clock-easy-0001](failures/clock-easy-0001.png)
+![clock-hard-0001](failures/clock-hard-0001.png)
 
 - Q: What time does this analog clock show?
-- Ground truth: `12:30` | model (random): `10:15`
-- Knobs: `{"numerals": "all", "minute_ticks": true, "second_hand": false, "minute_step": 5, "hand_length_ratio": 0.61}`
+- Ground truth: `6:30` | model (random): `1:09`
+- Knobs: `{"numerals": "none", "minute_ticks": false, "second_hand": true, "minute_step": 1, "hand_length_ratio": 0.79}`
 
-### count-easy-0000 (count_color_shape, off_by_one)
+### clock-hard-0000 (read_time, wrong_value)
 
-![count-easy-0000](failures/count-easy-0000.png)
+![clock-hard-0000](failures/clock-hard-0000.png)
 
-- Q: How many pink stars are in the image?
-- Ground truth: `3` | model (random): `4.0`
-- Knobs: `{"n_objects": 3, "n_colors": 2, "size_range": [26, 34], "clutter_lines": 0, "noise_sigma": 0}`
+- Q: What time does this analog clock show?
+- Ground truth: `5:52` | model (random): `9:09`
+- Knobs: `{"numerals": "none", "minute_ticks": false, "second_hand": true, "minute_step": 1, "hand_length_ratio": 0.79}`
 
-### count-easy-0001 (count_shape, near_miss)
+### count-hard-0000 (count_color_shape, wrong_value)
 
-![count-easy-0001](failures/count-easy-0001.png)
+![count-hard-0000](failures/count-hard-0000.png)
 
-- Q: How many stars are in the image (any colour)?
-- Ground truth: `1` | model (random): `3.0`
-- Knobs: `{"n_objects": 4, "n_colors": 2, "size_range": [26, 34], "clutter_lines": 0, "noise_sigma": 0}`
+- Q: How many brown circles are in the image?
+- Ground truth: `1` | model (random): `12`
+- Knobs: `{"n_objects": 25, "n_colors": 5, "size_range": [10, 26], "clutter_lines": 12, "noise_sigma": 12}`
 
-### line-easy-0002 (trend, wrong_choice)
+### count-hard-0001 (count_shape, wrong_value)
 
-![line-easy-0002](failures/line-easy-0002.png)
+![count-hard-0001](failures/count-hard-0001.png)
 
-- Q: Overall, is the line increasing or decreasing from the first year to the last?
+- Q: How many squares are in the image (any colour)?
+- Ground truth: `3` | model (random): `6`
+- Knobs: `{"n_objects": 21, "n_colors": 5, "size_range": [10, 26], "clutter_lines": 12, "noise_sigma": 12}`
+
+### line-hard-0000 (argmax, wrong_choice)
+
+![line-hard-0000](failures/line-hard-0000.png)
+
+- Q: In which year does the South series reach its highest value?
+- Ground truth: `2013` | model (random): `2009`
+- Knobs: `{"n_points": 14, "n_series": 3, "min_step": 3, "markers": false, "gridlines": false, "peak_gap": 3}`
+
+### line-hard-0002 (trend, wrong_choice)
+
+![line-hard-0002](failures/line-hard-0002.png)
+
+- Q: Overall, is the South series increasing or decreasing from the first year to the last?
 - Ground truth: `decreasing` | model (random): `increasing`
-- Knobs: `{"n_points": 5, "n_series": 1, "min_step": 8, "markers": true, "gridlines": true, "peak_gap": 10}`
+- Knobs: `{"n_points": 15, "n_series": 3, "min_step": 3, "markers": false, "gridlines": false, "peak_gap": 3}`
 
-### line-easy-0001 (value_read, near_miss)
+### pie-hard-0000 (largest, wrong_choice)
 
-![line-easy-0001](failures/line-easy-0001.png)
+![pie-hard-0000](failures/pie-hard-0000.png)
 
-- Q: What is the value of the line in 1998?
-- Ground truth: `73` | model (random): `65.6831911103396`
-- Knobs: `{"n_points": 5, "n_series": 1, "min_step": 8, "markers": true, "gridlines": true, "peak_gap": 10}`
+- Q: Which category has the largest slice of the pie?
+- Ground truth: `Grape` | model (random): `Lemon`
+- Knobs: `{"n_slices": 8, "gap_pp": 3, "label_mode": "legend", "similar_colors": true, "start_angle": 265.2}`
 
-### pie-easy-0002 (percent_read, wrong_value)
+### pie-hard-0001 (smallest, wrong_choice)
 
-![pie-easy-0002](failures/pie-easy-0002.png)
-
-- Q: Approximately what percentage of the pie is Plum?
-- Ground truth: `50` | model (random): `93.06715254717164`
-- Knobs: `{"n_slices": 4, "gap_pp": 14, "label_mode": "pct", "similar_colors": false, "start_angle": 27.9}`
-
-### pie-easy-0001 (smallest, wrong_choice)
-
-![pie-easy-0001](failures/pie-easy-0001.png)
+![pie-hard-0001](failures/pie-hard-0001.png)
 
 - Q: Which category has the smallest slice of the pie?
-- Ground truth: `Plum` | model (random): `Apricot`
-- Knobs: `{"n_slices": 3, "gap_pp": 10, "label_mode": "pct", "similar_colors": false, "start_angle": 329.3}`
+- Ground truth: `Papaya` | model (random): `Melon`
+- Knobs: `{"n_slices": 8, "gap_pp": 3, "label_mode": "legend", "similar_colors": true, "start_angle": 9.7}`
 
-### spatial-easy-0000 (left_of, wrong_choice)
+### spatial-hard-0000 (left_of, wrong_choice)
 
-![spatial-easy-0000](failures/spatial-easy-0000.png)
+![spatial-hard-0000](failures/spatial-hard-0000.png)
 
-- Q: Is the blue square to the left of the black square?
-- Ground truth: `no` | model (random): `yes`
-- Knobs: `{"n_objects": 3, "min_margin_px": 90, "similar_colors": false, "noise_sigma": 0}`
+- Q: Is the light blue square to the left of the red square?
+- Ground truth: `yes` | model (random): `no`
+- Knobs: `{"n_objects": 7, "min_margin_px": 18, "similar_colors": true, "noise_sigma": 8}`
 
-### spatial-easy-0002 (extreme, wrong_choice)
+### spatial-hard-0002 (extreme, wrong_choice)
 
-![spatial-easy-0002](failures/spatial-easy-0002.png)
+![spatial-hard-0002](failures/spatial-hard-0002.png)
 
 - Q: What is the colour of the rightmost object?
-- Ground truth: `black` | model (random): `red`
-- Knobs: `{"n_objects": 3, "min_margin_px": 90, "similar_colors": false, "noise_sigma": 0}`
+- Ground truth: `dark blue` | model (random): `red`
+- Knobs: `{"n_objects": 7, "min_margin_px": 18, "similar_colors": true, "noise_sigma": 8}`
 
-### table-easy-0000 (lookup, wrong_value)
+### table-hard-0000 (lookup, wrong_value)
 
-![table-easy-0000](failures/table-easy-0000.png)
+![table-hard-0000](failures/table-hard-0000.png)
 
-- Q: In the table, what is the Visitors value for Jaipur?
-- Ground truth: `30` | model (random): `11.0`
-- Knobs: `{"n_rows": 4, "n_cols": 2, "font_px": 20, "digits": 2, "rotation_deg": 0.0, "blur": 0.0, "noise_sigma": 0, "zebra": false}`
+- Q: In the table, what is the Rating value for Jaipur?
+- Ground truth: `1936` | model (random): `9`
+- Knobs: `{"n_rows": 11, "n_cols": 5, "font_px": 11, "digits": 4, "rotation_deg": -0.97, "blur": 0.7, "noise_sigma": 8, "zebra": true}`
 
-### table-easy-0001 (argmax_col, wrong_choice)
+### table-hard-0001 (argmax_col, wrong_choice)
 
-![table-easy-0001](failures/table-easy-0001.png)
+![table-hard-0001](failures/table-hard-0001.png)
 
-- Q: Which city has the highest Orders?
-- Ground truth: `Delhi` | model (random): `Shimla`
-- Knobs: `{"n_rows": 3, "n_cols": 3, "font_px": 20, "digits": 2, "rotation_deg": 0.0, "blur": 0.0, "noise_sigma": 0, "zebra": false}`
+- Q: Which city has the highest Revenue?
+- Ground truth: `Shimla` | model (random): `Patna`
+- Knobs: `{"n_rows": 10, "n_cols": 5, "font_px": 11, "digits": 4, "rotation_deg": -5.03, "blur": 0.7, "noise_sigma": 8, "zebra": true}`
 
 ## Dataset self-validation
 

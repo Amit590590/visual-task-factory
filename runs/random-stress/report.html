@@ -1,0 +1,126 @@
+<!doctype html><meta charset=utf-8><title>Visual Task Factory report</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#222}table{border-collapse:collapse}td{border:1px solid #ccc;padding:4px 8px;font-size:14px}p{margin:4px 0}</style><h1>Evaluation report</h1>
+<p>Models answering: random x56; API errors: 0; median latency - s.</p>
+<p>Overall accuracy: 12% (7/56), 95% CI [0.062, 0.236]</p>
+<img src="charts/accuracy_by_family.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<h2>Accuracy by family and difficulty</h2>
+<table>
+<tr><td>family</td><td>extreme</td><td>all</td></tr>
+<tr><td>bar</td><td>0% (0/8)</td><td>0% (0/8)</td></tr>
+<tr><td>clock</td><td>0% (0/8)</td><td>0% (0/8)</td></tr>
+<tr><td>count</td><td>12% (1/8)</td><td>12% (1/8)</td></tr>
+<tr><td>line</td><td>12% (1/8)</td><td>12% (1/8)</td></tr>
+<tr><td>pie</td><td>12% (1/8)</td><td>12% (1/8)</td></tr>
+<tr><td>spatial</td><td>38% (3/8)</td><td>38% (3/8)</td></tr>
+<tr><td>table</td><td>12% (1/8)</td><td>12% (1/8)</td></tr>
+<tr><td>all</td><td>12% (7/56)</td><td>12% (7/56)</td></tr>
+</table>
+<img src="charts/heatmap_family_difficulty.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<h2>Accuracy by question type</h2>
+<img src="charts/accuracy_by_qtype.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- bar: argmax 0% (0/2), argmin 0% (0/2), compare 0% (0/1), count_above 0% (0/1), value_read 0% (0/2)</p>
+<p>- clock: read_time 0% (0/8)</p>
+<p>- count: count_color 0% (0/2), count_color_shape 0% (0/2), count_shape 50% (1/2), count_total 0% (0/2)</p>
+<p>- line: argmax 0% (0/2), count_rises 0% (0/2), trend 50% (1/2), value_read 0% (0/2)</p>
+<p>- pie: compare 50% (1/2), largest 0% (0/2), percent_read 0% (0/2), smallest 0% (0/2)</p>
+<p>- spatial: above 50% (1/2), extreme 0% (0/2), left_of 100% (2/2), nearest 0% (0/2)</p>
+<p>- table: argmax_col 33% (1/3), count_gt 0% (0/2), lookup 0% (0/3)</p>
+<h2>Failure modes</h2>
+<img src="charts/failure_modes.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- bar: wrong_choice x5, wrong_value x2, near_miss x1</p>
+<p>- clock: wrong_value x7, near_miss x1</p>
+<p>- count: wrong_value x6, off_by_one x1</p>
+<p>- line: wrong_value x4, wrong_choice x3</p>
+<p>- pie: wrong_choice x5, wrong_value x1, near_miss x1</p>
+<p>- spatial: wrong_choice x5</p>
+<p>- table: wrong_value x4, wrong_choice x2, near_miss x1</p>
+<h2>What drives errors: accuracy vs individual difficulty knobs</h2>
+<p>- bar</p>
+<p>  - gap_frac: 0.0086-0.00886667=0%/3, 0.00886667-0.0119333=0%/2, 0.0119333-0.014=0%/3</p>
+<p>  - horizontal: false=0%/3, true=0%/5</p>
+<p>  - n_bars: 21=0%/3, 22=0%/1, 23=0%/2, 24=0%/2</p>
+<p>- count</p>
+<p>  - n_objects: 30-33.6667=33%/3, 33.6667-36.6667=0%/2, 36.6667-42=0%/3</p>
+<p>- line</p>
+<p>  - n_points: 20-20.3333=0%/3, 20.3333-22.6667=50%/2, 22.6667-24=0%/3</p>
+<p>- pie</p>
+<p>  - gap_pp: 1=20%/5, 2=0%/3</p>
+<p>  - n_slices: 10=17%/6, 9=0%/2</p>
+<p>  - start_angle: 87.8-115.233=33%/3, 115.233-223.933=0%/2, 223.933-347.9=0%/3</p>
+<p>- table</p>
+<p>  - n_rows: 14=0%/1, 15=25%/4, 16=0%/3</p>
+<p>  - rotation_deg: -9.73-0.646667=0%/3, 0.646667-6.12667=50%/2, 6.12667-7.92=0%/3</p>
+<h2>Example failures</h2>
+<h3>bar-extreme-0003 (compare, wrong_choice)</h3>
+<img src="failures/bar-extreme-0003.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- Q: Which bar is taller: Banana or Mango?</p>
+<p>- Ground truth: Banana | model (random): Mango</p>
+<p>- Knobs: {&quot;n_bars&quot;: 21, &quot;gap_frac&quot;: 0.0137, &quot;gap_units&quot;: 1, &quot;label_rotation&quot;: 90, &quot;gridlines&quot;: false, &quot;same_color&quot;: true, &quot;horizontal&quot;: false}</p>
+<h3>bar-extreme-0005 (argmax, wrong_choice)</h3>
+<img src="failures/bar-extreme-0005.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- Q: Which product has the highest value in this bar chart?</p>
+<p>- Ground truth: Durian | model (random): Melon</p>
+<p>- Knobs: {&quot;n_bars&quot;: 24, &quot;gap_frac&quot;: 0.014, &quot;gap_units&quot;: 1, &quot;label_rotation&quot;: 90, &quot;gridlines&quot;: false, &quot;same_color&quot;: true, &quot;horizontal&quot;: true}</p>
+<h3>clock-extreme-0002 (read_time, wrong_value)</h3>
+<img src="failures/clock-extreme-0002.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- Q: What time does this analog clock show?</p>
+<p>- Ground truth: 8:54 | model (random): 10:13</p>
+<p>- Knobs: {&quot;numerals&quot;: &quot;none&quot;, &quot;minute_ticks&quot;: false, &quot;hour_ticks&quot;: false, &quot;second_hand&quot;: true, &quot;minute_step&quot;: 1, &quot;hand_length_ratio&quot;: 0.87}</p>
+<h3>clock-extreme-0003 (read_time, wrong_value)</h3>
+<img src="failures/clock-extreme-0003.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- Q: What time does this analog clock show?</p>
+<p>- Ground truth: 10:13 | model (random): 10:52</p>
+<p>- Knobs: {&quot;numerals&quot;: &quot;none&quot;, &quot;minute_ticks&quot;: false, &quot;hour_ticks&quot;: false, &quot;second_hand&quot;: true, &quot;minute_step&quot;: 1, &quot;hand_length_ratio&quot;: 0.87}</p>
+<h3>count-extreme-0000 (count_color_shape, off_by_one)</h3>
+<img src="failures/count-extreme-0000.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- Q: How many green circles are in the image?</p>
+<p>- Ground truth: 1 | model (random): 0</p>
+<p>- Knobs: {&quot;n_objects&quot;: 31, &quot;n_colors&quot;: 6, &quot;size_range&quot;: [8, 18], &quot;clutter_lines&quot;: 20, &quot;noise_sigma&quot;: 16}</p>
+<h3>count-extreme-0003 (count_total, wrong_value)</h3>
+<img src="failures/count-extreme-0003.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- Q: How many coloured shapes are there in total? (Ignore any thin grey lines.)</p>
+<p>- Ground truth: 35 | model (random): 9</p>
+<p>- Knobs: {&quot;n_objects&quot;: 35, &quot;n_colors&quot;: 6, &quot;size_range&quot;: [8, 18], &quot;clutter_lines&quot;: 20, &quot;noise_sigma&quot;: 16}</p>
+<h3>line-extreme-0001 (value_read, wrong_value)</h3>
+<img src="failures/line-extreme-0001.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- Q: What is the value of the North series in 2014?</p>
+<p>- Ground truth: 62 | model (random): 74.16575705525264</p>
+<p>- Knobs: {&quot;n_points&quot;: 23, &quot;n_series&quot;: 4, &quot;min_step&quot;: 2, &quot;markers&quot;: false, &quot;gridlines&quot;: false, &quot;peak_gap&quot;: 2}</p>
+<h3>line-extreme-0003 (count_rises, wrong_value)</h3>
+<img src="failures/line-extreme-0003.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- Q: In how many years did the North series go up compared with the previous year?</p>
+<p>- Ground truth: 17 | model (random): 4</p>
+<p>- Knobs: {&quot;n_points&quot;: 22, &quot;n_series&quot;: 4, &quot;min_step&quot;: 2, &quot;markers&quot;: false, &quot;gridlines&quot;: false, &quot;peak_gap&quot;: 2}</p>
+<h3>pie-extreme-0000 (largest, wrong_choice)</h3>
+<img src="failures/pie-extreme-0000.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- Q: Which category has the largest slice of the pie?</p>
+<p>- Ground truth: Apple | model (random): Lemon</p>
+<p>- Knobs: {&quot;n_slices&quot;: 10, &quot;gap_pp&quot;: 2, &quot;label_mode&quot;: &quot;legend&quot;, &quot;similar_colors&quot;: true, &quot;start_angle&quot;: 347.9}</p>
+<h3>pie-extreme-0002 (percent_read, wrong_value)</h3>
+<img src="failures/pie-extreme-0002.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- Q: Approximately what percentage of the pie is Pear?</p>
+<p>- Ground truth: 14 | model (random): 77.31002567118047</p>
+<p>- Knobs: {&quot;n_slices&quot;: 9, &quot;gap_pp&quot;: 2, &quot;label_mode&quot;: &quot;legend&quot;, &quot;similar_colors&quot;: true, &quot;start_angle&quot;: 99.2}</p>
+<h3>spatial-extreme-0003 (nearest, wrong_choice)</h3>
+<img src="failures/spatial-extreme-0003.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- Q: What is the colour of the object closest to the cyan square?</p>
+<p>- Ground truth: pink | model (random): brown</p>
+<p>- Knobs: {&quot;n_objects&quot;: 9, &quot;min_margin_px&quot;: 8, &quot;similar_colors&quot;: true, &quot;noise_sigma&quot;: 10}</p>
+<h3>spatial-extreme-0001 (above, wrong_choice)</h3>
+<img src="failures/spatial-extreme-0001.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- Q: Is the orange square above the pink triangle?</p>
+<p>- Ground truth: yes | model (random): no</p>
+<p>- Knobs: {&quot;n_objects&quot;: 9, &quot;min_margin_px&quot;: 8, &quot;similar_colors&quot;: true, &quot;noise_sigma&quot;: 10}</p>
+<h3>table-extreme-0001 (argmax_col, wrong_choice)</h3>
+<img src="failures/table-extreme-0001.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- Q: Which city has the highest Orders?</p>
+<p>- Ground truth: Delhi | model (random): Nagpur</p>
+<p>- Knobs: {&quot;n_rows&quot;: 14, &quot;n_cols&quot;: 7, &quot;font_px&quot;: 9, &quot;digits&quot;: 5, &quot;rotation_deg&quot;: 7.92, &quot;blur&quot;: 0.9, &quot;noise_sigma&quot;: 10, &quot;zebra&quot;: true}</p>
+<h3>table-extreme-0005 (count_gt, wrong_value)</h3>
+<img src="failures/table-extreme-0005.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- Q: How many cities have Sales greater than 37787?</p>
+<p>- Ground truth: 13 | model (random): 3</p>
+<p>- Knobs: {&quot;n_rows&quot;: 16, &quot;n_cols&quot;: 7, &quot;font_px&quot;: 9, &quot;digits&quot;: 5, &quot;rotation_deg&quot;: 7.37, &quot;blur&quot;: 0.9, &quot;noise_sigma&quot;: 10, &quot;zebra&quot;: true}</p>
+<h2>Dataset self-validation</h2>
+<p>- Reproducible from seed (byte-identical PNG + same answer): 56/56</p>
+<p>- Oracle re-check passed: 56/56</p>
+<p>- Mutated (wrong) answers caught by the oracle: 56/56</p>

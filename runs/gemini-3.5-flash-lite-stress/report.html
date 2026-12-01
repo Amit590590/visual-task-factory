@@ -1,0 +1,96 @@
+<!doctype html><meta charset=utf-8><title>Visual Task Factory report</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#222}table{border-collapse:collapse}td{border:1px solid #ccc;padding:4px 8px;font-size:14px}p{margin:4px 0}</style><h1>Evaluation report</h1>
+<p>Models answering: gemini-3.5-flash-lite x56; API errors: 0; median latency 1.8 s.</p>
+<p>Overall accuracy: 82% (46/56), 95% CI [0.702, 0.9]; random baseline 12% (7/56)</p>
+<img src="charts/accuracy_by_family.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<h2>Accuracy by family and difficulty</h2>
+<table>
+<tr><td>family</td><td>extreme</td><td>all</td><td>random</td></tr>
+<tr><td>bar</td><td>88% (7/8)</td><td>88% (7/8)</td><td>0% (0/8)</td></tr>
+<tr><td>clock</td><td>75% (6/8)</td><td>75% (6/8)</td><td>0% (0/8)</td></tr>
+<tr><td>count</td><td>50% (4/8)</td><td>50% (4/8)</td><td>12% (1/8)</td></tr>
+<tr><td>line</td><td>75% (6/8)</td><td>75% (6/8)</td><td>12% (1/8)</td></tr>
+<tr><td>pie</td><td>88% (7/8)</td><td>88% (7/8)</td><td>12% (1/8)</td></tr>
+<tr><td>spatial</td><td>100% (8/8)</td><td>100% (8/8)</td><td>38% (3/8)</td></tr>
+<tr><td>table</td><td>100% (8/8)</td><td>100% (8/8)</td><td>12% (1/8)</td></tr>
+<tr><td>all</td><td>82% (46/56)</td><td>82% (46/56)</td><td>12% (7/56)</td></tr>
+</table>
+<img src="charts/heatmap_family_difficulty.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<h2>Accuracy by question type</h2>
+<img src="charts/accuracy_by_qtype.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- bar: argmax 100% (2/2), argmin 50% (1/2), compare 100% (1/1), count_above 100% (1/1), value_read 100% (2/2)</p>
+<p>- clock: read_time 75% (6/8)</p>
+<p>- count: count_color 50% (1/2), count_color_shape 100% (2/2), count_shape 50% (1/2), count_total 0% (0/2)</p>
+<p>- line: argmax 50% (1/2), count_rises 50% (1/2), trend 100% (2/2), value_read 100% (2/2)</p>
+<p>- pie: compare 100% (2/2), largest 50% (1/2), percent_read 100% (2/2), smallest 100% (2/2)</p>
+<p>- spatial: above 100% (2/2), extreme 100% (2/2), left_of 100% (2/2), nearest 100% (2/2)</p>
+<p>- table: argmax_col 100% (3/3), count_gt 100% (2/2), lookup 100% (3/3)</p>
+<h2>Failure modes</h2>
+<img src="charts/failure_modes.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- bar: wrong_choice x1</p>
+<p>- clock: wrong_hour x1, near_miss x1</p>
+<p>- count: off_by_one x2, wrong_value x1, near_miss x1</p>
+<p>- line: wrong_choice x1, off_by_one x1</p>
+<p>- pie: wrong_choice x1</p>
+<p>- spatial: none</p>
+<p>- table: none</p>
+<h2>What drives errors: accuracy vs individual difficulty knobs</h2>
+<p>- bar</p>
+<p>  - gap_frac: 0.0086-0.00886667=67%/3, 0.00886667-0.0119333=100%/2, 0.0119333-0.014=100%/3</p>
+<p>  - horizontal: false=100%/3, true=80%/5</p>
+<p>  - n_bars: 21=100%/3, 22=100%/1, 23=50%/2, 24=100%/2</p>
+<p>- count</p>
+<p>  - n_objects: 30-33.6667=67%/3, 33.6667-36.6667=0%/2, 36.6667-42=67%/3</p>
+<p>- line</p>
+<p>  - n_points: 20-20.3333=100%/3, 20.3333-22.6667=50%/2, 22.6667-24=67%/3</p>
+<p>- pie</p>
+<p>  - gap_pp: 1=100%/5, 2=67%/3</p>
+<p>  - n_slices: 10=83%/6, 9=100%/2</p>
+<p>  - start_angle: 87.8-115.233=100%/3, 115.233-223.933=100%/2, 223.933-347.9=67%/3</p>
+<p>- table</p>
+<p>  - n_rows: 14=100%/1, 15=100%/4, 16=100%/3</p>
+<p>  - rotation_deg: -9.73-0.646667=100%/3, 0.646667-6.12667=100%/2, 6.12667-7.92=100%/3</p>
+<h2>Example failures</h2>
+<h3>bar-extreme-0006 (argmin, wrong_choice)</h3>
+<img src="failures/bar-extreme-0006.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- Q: Which product has the lowest value in this bar chart?</p>
+<p>- Ground truth: Kokum | model (gemini-3.5-flash-lite): Lychee</p>
+<p>- Knobs: {&quot;n_bars&quot;: 23, &quot;gap_frac&quot;: 0.0087, &quot;gap_units&quot;: 1, &quot;label_rotation&quot;: 90, &quot;gridlines&quot;: false, &quot;same_color&quot;: true, &quot;horizontal&quot;: true}</p>
+<h3>clock-extreme-0001 (read_time, wrong_hour)</h3>
+<img src="failures/clock-extreme-0001.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- Q: What time does this analog clock show?</p>
+<p>- Ground truth: 12:28 | model (gemini-3.5-flash-lite): 1:26</p>
+<p>- Knobs: {&quot;numerals&quot;: &quot;none&quot;, &quot;minute_ticks&quot;: false, &quot;hour_ticks&quot;: false, &quot;second_hand&quot;: true, &quot;minute_step&quot;: 1, &quot;hand_length_ratio&quot;: 0.87}</p>
+<h3>clock-extreme-0006 (read_time, near_miss)</h3>
+<img src="failures/clock-extreme-0006.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- Q: What time does this analog clock show?</p>
+<p>- Ground truth: 7:02 | model (gemini-3.5-flash-lite): 7:05</p>
+<p>- Knobs: {&quot;numerals&quot;: &quot;none&quot;, &quot;minute_ticks&quot;: false, &quot;hour_ticks&quot;: false, &quot;second_hand&quot;: true, &quot;minute_step&quot;: 1, &quot;hand_length_ratio&quot;: 0.87}</p>
+<h3>count-extreme-0002 (count_color, wrong_value)</h3>
+<img src="failures/count-extreme-0002.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- Q: How many orange shapes are in the image?</p>
+<p>- Ground truth: 5 | model (gemini-3.5-flash-lite): 9</p>
+<p>- Knobs: {&quot;n_objects&quot;: 30, &quot;n_colors&quot;: 6, &quot;size_range&quot;: [8, 18], &quot;clutter_lines&quot;: 20, &quot;noise_sigma&quot;: 16}</p>
+<h3>count-extreme-0003 (count_total, near_miss)</h3>
+<img src="failures/count-extreme-0003.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- Q: How many coloured shapes are there in total? (Ignore any thin grey lines.)</p>
+<p>- Ground truth: 35 | model (gemini-3.5-flash-lite): 32</p>
+<p>- Knobs: {&quot;n_objects&quot;: 35, &quot;n_colors&quot;: 6, &quot;size_range&quot;: [8, 18], &quot;clutter_lines&quot;: 20, &quot;noise_sigma&quot;: 16}</p>
+<h3>line-extreme-0004 (argmax, wrong_choice)</h3>
+<img src="failures/line-extreme-0004.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- Q: In which year does the North series reach its highest value?</p>
+<p>- Ground truth: 2010 | model (gemini-3.5-flash-lite): 2011</p>
+<p>- Knobs: {&quot;n_points&quot;: 24, &quot;n_series&quot;: 4, &quot;min_step&quot;: 2, &quot;markers&quot;: false, &quot;gridlines&quot;: false, &quot;peak_gap&quot;: 2}</p>
+<h3>line-extreme-0003 (count_rises, off_by_one)</h3>
+<img src="failures/line-extreme-0003.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- Q: In how many years did the North series go up compared with the previous year?</p>
+<p>- Ground truth: 17 | model (gemini-3.5-flash-lite): 16</p>
+<p>- Knobs: {&quot;n_points&quot;: 22, &quot;n_series&quot;: 4, &quot;min_step&quot;: 2, &quot;markers&quot;: false, &quot;gridlines&quot;: false, &quot;peak_gap&quot;: 2}</p>
+<h3>pie-extreme-0000 (largest, wrong_choice)</h3>
+<img src="failures/pie-extreme-0000.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- Q: Which category has the largest slice of the pie?</p>
+<p>- Ground truth: Apple | model (gemini-3.5-flash-lite): Pear</p>
+<p>- Knobs: {&quot;n_slices&quot;: 10, &quot;gap_pp&quot;: 2, &quot;label_mode&quot;: &quot;legend&quot;, &quot;similar_colors&quot;: true, &quot;start_angle&quot;: 347.9}</p>
+<h2>Dataset self-validation</h2>
+<p>- Reproducible from seed (byte-identical PNG + same answer): 56/56</p>
+<p>- Oracle re-check passed: 56/56</p>
+<p>- Mutated (wrong) answers caught by the oracle: 56/56</p>

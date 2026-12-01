@@ -6,7 +6,7 @@ import json
 import os
 import sys
 
-from .core import DIFFICULTIES, REGISTRY, load_tasks
+from .core import ALL_DIFFICULTIES, DIFFICULTIES, REGISTRY, load_tasks
 
 
 def main(argv=None):
@@ -20,7 +20,7 @@ def main(argv=None):
     g.add_argument("--n", type=int, default=10, help="tasks per family per difficulty")
     g.add_argument("--seed", type=int, default=0)
     g.add_argument("--families", nargs="*", default=None, choices=sorted(REGISTRY))
-    g.add_argument("--difficulties", nargs="*", default=list(DIFFICULTIES), choices=list(DIFFICULTIES))
+    g.add_argument("--difficulties", nargs="*", default=list(DIFFICULTIES), choices=list(ALL_DIFFICULTIES))
 
     v = sub.add_parser("validate", help="re-generate from seeds, re-run oracle, mutation-test answers")
     v.add_argument("--data", required=True)

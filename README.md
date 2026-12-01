@@ -27,14 +27,51 @@ seed ──► generator ──► rendered PNG + ground truth (from generating 
 
 ## Headline result (real Gemini run)
 
-<!--HEADLINE-->
+Model: **`gemini-3.5-flash-lite`** via the official `google-genai` SDK, temperature 0, one call per task,
+308 tasks total (252 standard + 56 stress), 0 API errors. Random-guess baseline on the same tasks for reference.
 
-Full report: [`runs/gemini-3.5-flash-lite/report.md`](runs/gemini-3.5-flash-lite/report.md)
-(also `report.html`, machine-readable `summary.json`, raw replies in `results.jsonl`).
+| family | easy | medium | hard | **extreme** (stress tier) | random baseline (std / stress) |
+|---|---|---|---|---|---|
+| bar | 100% (12/12) | 100% (12/12) | 100% (12/12) | 88% (7/8) | 14% / 0% |
+| line | 100% (12/12) | 100% (12/12) | 100% (12/12) | 75% (6/8) | 14% / 12% |
+| pie | 100% (12/12) | 100% (12/12) | 83% (10/12) | 88% (7/8) | 19% / 12% |
+| count | 100% (12/12) | 100% (12/12) | 92% (11/12) | **50% (4/8)** | 8% / 12% |
+| spatial | 100% (12/12) | 100% (12/12) | 100% (12/12) | 100% (8/8) | 25% / 38% |
+| table | 100% (12/12) | 100% (12/12) | 100% (12/12) | 100% (8/8) | 11% / 12% |
+| clock | 83% (10/12) | **67% (8/12)** | 83% (10/12) | 75% (6/8) | 0% / 0% |
+| **all** | 98% (82/84) | 95% (80/84) | 94% (79/84) | 82% (46/56) | 13% / 12% |
+
+Standard set: **96% (241/252)**, 95% CI 92-98%. Stress tier: **82% (46/56)**, 95% CI 70-90%.
+
+What the run reveals:
+
+* **Analog clocks are the weak spot at every tier** (78% overall, even 83% with all 12 numerals): errors are off by a
+  few minutes (`near_miss`, e.g. 9:55 read as 9:54) or the hour is wrong when the hour hand sits just before/after a
+  numeral (`wrong_hour`, e.g. 12:28 read as 1:26).
+* **Dense counting collapses**: 30-42 small objects with 6 colours, clutter lines and noise → 50%, mostly
+  off-by-one/near misses, and total counts are the worst (0/2 on stress, 8/9 on hard).
+* **Pie charts break when only a legend + single-hue shades identify slices** (hard and extreme `largest`/`smallest`
+  errors): the model must match near-identical blues between legend and wedge.
+* **Near-ties in long charts**: with 18-24 same-colour bars and a 1-unit gap the model picks the wrong minimum; with 4
+  overlapping series and 20+ points it misses the peak year by one and miscounts rises by one.
+* **Robust**: table OCR (up to 16x7 cells, 5-digit numbers, 9 px font, ±10° rotation, blur, noise) and spatial relations
+  (down to 8 px margins, light/dark colour shades) stayed at 100% - so those families need still harder knobs (or a
+  harder model target) to discriminate.
+
+
+Full reports (charts, per-question-type accuracy, accuracy-vs-knob breakdowns, example failures with images):
+[`runs/gemini-3.5-flash-lite/report.md`](runs/gemini-3.5-flash-lite/report.md) (standard) and
+[`runs/gemini-3.5-flash-lite-stress/report.md`](runs/gemini-3.5-flash-lite-stress/report.md) (stress tier).
+Each run folder also has `report.html`, machine-readable `summary.json` and every raw model reply in `results.jsonl`.
+
+![accuracy heatmap](runs/gemini-3.5-flash-lite/charts/heatmap_family_difficulty.png)
 
 ## Task families and difficulty knobs
 
-7 families, 25 question types, 3 difficulty presets. Each preset moves several *independent* knobs, and every task
+7 families, 25 question types, 3 standard difficulty presets plus an optional `extreme` stress tier
+(`--difficulties extreme`: e.g. 18-24 bars with 0.8-1.5% gaps, 4 line series x 20-24 points, 9-10 pie slices 1-2 pp
+apart, 30-42 objects with 6 colours, 8 px spatial margins, 16x7 tables with 5-digit 9 px text rotated ±10°, clocks with
+no numerals and only 12/3/6/9 marks). Each preset moves several *independent* knobs, and every task
 records the exact knob values it was built with, so the report can show accuracy as a function of each knob.
 
 | family | questions (answer type) | knobs (easy / medium / hard) |
@@ -76,7 +113,21 @@ records the exact knob values it was built with, so the report can show accuracy
 6. **End-to-end harness check.** An `oracle` adapter replies with the truth wrapped in chatty markdown (must score
    100%), and a `random` adapter gives the chance baseline.
 
-<!--VALIDATION-->
+Evidence committed in this repo (`data/*/validation.json`, `data/*/dataset_stats.json`, `runs/oracle/`):
+
+| check | standard set (252) | stress set (56) | sample set (42) |
+|---|---|---|---|
+| regenerated from seed: byte-identical PNG + same Q/A | 252/252 | 56/56 | 42/42 |
+| oracle re-check passes | 252/252 | 56/56 | 42/42 |
+| corrupted answer rejected by oracle (mutation test) | 252/252 | 56/56 | 42/42 |
+| oracle adapter end-to-end (truth in chatty markdown) | 252/252 = 100% | - | - |
+
+Samples the filters threw away while building the standard set (they were re-drawn with the next seed):
+bar 13 (no room for the required gaps), line 12 (4 flat trends, 5 near-tie peaks, 2 occluded vertices, 1 hidden
+value), spatial 9 (no decisive left/extreme/nearest answer), pie 2 (near-duplicates), clock 1 (overlapping hands),
+table 1 (threshold tie). In the stress tier the count oracle rejected 7 of 15 renders whose noisy, crowded objects no
+longer segmented into exactly the generated objects, and 2 clocks with overlapping hands.
+
 
 ## Meaningful variation
 
@@ -118,9 +169,17 @@ python -m vtf report --data data/my_set --run runs/gemini --baseline runs/random
 pytest -q
 ```
 
-The committed evaluation set is `data/eval` (seed 2026, n = 12 → 252 tasks). Its images are git-ignored because they are
-regenerated byte-for-byte: `python -m vtf generate --out data/eval --n 12 --seed 2026` then `python -m vtf validate --data data/eval`
-(checks every sha256 in `tasks.jsonl`). `data/sample` (seed 7, 42 tasks) is committed with images.
+The committed evaluation sets are `data/eval` (seed 2026, n = 12 → 252 tasks) and `data/stress` (seed 99, n = 8,
+extreme tier → 56 tasks). Their images are git-ignored because they regenerate byte-for-byte with the pinned versions
+in `requirements.txt`:
+
+```bash
+python -m vtf generate --out data/eval --n 12 --seed 2026
+python -m vtf generate --out data/stress --n 8 --seed 99 --difficulties extreme
+python -m vtf validate --data data/eval      # checks every sha256 recorded in tasks.jsonl
+```
+
+`data/sample` (seed 7, 42 tasks) is committed with its images; failure examples are copied into each run's `failures/`.
 
 ### Adding a model
 
@@ -183,9 +242,12 @@ as evidence of what the filters catch. Evaluation is model-agnostic: a task is a
 
 ## Limitations / next steps
 
-* The real run used `gemini-3.5-flash-lite`; `gemini-3.5-flash` is wired as the default primary but its free-tier
-  daily quota (20 requests/day) was exhausted on the build day. Re-run with
-  `--primary gemini-3.5-flash` to compare; the harness resumes and the report compares against any baseline run.
+* The real runs used `gemini-3.5-flash-lite`. `gemini-3.5-flash` is wired as the default primary, but the API key's
+  free tier allows it only 20 requests/day, which were used up on the build day, so a full flash run was not possible.
+  Re-run with `--primary gemini-3.5-flash --fallback gemini-3.5-flash` once quota allows; any run directory can be passed as
+  `--baseline` to compare models side by side.
+* Per-cell sample sizes are small (8-12 tasks per family x tier), so single-cell differences are within noise; the CIs
+  in the reports say so. Generation is free, so a bigger run is just `--n`.
 * Each family has three presets; finer-grained sweeps (e.g. bar gap from 1% to 30% in 10 steps) are a small change to
   the presets and would give smooth accuracy-vs-knob curves.
 * More families that fit the same oracle pattern: gauges, scatter plots (correlation sign), maps/grids, rotated text.

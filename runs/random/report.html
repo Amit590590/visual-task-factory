@@ -82,71 +82,76 @@
 <p>  - rotation_deg: -5.07--0.166667=8%/12, -0.166667-0=23%/13, 0-5.45=0%/11</p>
 <p>  - zebra: false=25%/12, true=4%/24</p>
 <h2>Example failures</h2>
-<h3>bar-easy-0001 (argmin, wrong_choice)</h3>
-<img src="failures/bar-easy-0001.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<h3>bar-hard-0001 (argmin, wrong_choice)</h3>
+<img src="failures/bar-hard-0001.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
 <p>- Q: Which product has the lowest value in this bar chart?</p>
-<p>- Ground truth: Apple | model (random): Plum</p>
-<p>- Knobs: {&quot;n_bars&quot;: 4, &quot;gap_frac&quot;: 0.1736, &quot;gap_units&quot;: 16, &quot;label_rotation&quot;: 0, &quot;gridlines&quot;: true, &quot;same_color&quot;: false, &quot;horizontal&quot;: false}</p>
-<h3>bar-easy-0004 (count_above, wrong_value)</h3>
-<img src="failures/bar-easy-0004.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
-<p>- Q: How many bars have a value greater than 54?</p>
-<p>- Ground truth: 2 | model (random): 11.0</p>
-<p>- Knobs: {&quot;n_bars&quot;: 5, &quot;gap_frac&quot;: 0.1611, &quot;gap_units&quot;: 11, &quot;label_rotation&quot;: 0, &quot;gridlines&quot;: true, &quot;same_color&quot;: false, &quot;horizontal&quot;: false}</p>
-<h3>clock-easy-0001 (read_time, wrong_value)</h3>
-<img src="failures/clock-easy-0001.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- Ground truth: Apricot | model (random): Pear</p>
+<p>- Knobs: {&quot;n_bars&quot;: 14, &quot;gap_frac&quot;: 0.0266, &quot;gap_units&quot;: 2, &quot;label_rotation&quot;: 90, &quot;gridlines&quot;: false, &quot;same_color&quot;: true, &quot;horizontal&quot;: true}</p>
+<h3>bar-hard-0000 (argmax, wrong_choice)</h3>
+<img src="failures/bar-hard-0000.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- Q: Which product has the highest value in this bar chart?</p>
+<p>- Ground truth: Grape | model (random): Pear</p>
+<p>- Knobs: {&quot;n_bars&quot;: 10, &quot;gap_frac&quot;: 0.0245, &quot;gap_units&quot;: 1, &quot;label_rotation&quot;: 60, &quot;gridlines&quot;: false, &quot;same_color&quot;: true, &quot;horizontal&quot;: true}</p>
+<h3>clock-hard-0001 (read_time, wrong_value)</h3>
+<img src="failures/clock-hard-0001.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
 <p>- Q: What time does this analog clock show?</p>
-<p>- Ground truth: 12:30 | model (random): 10:15</p>
-<p>- Knobs: {&quot;numerals&quot;: &quot;all&quot;, &quot;minute_ticks&quot;: true, &quot;second_hand&quot;: false, &quot;minute_step&quot;: 5, &quot;hand_length_ratio&quot;: 0.61}</p>
-<h3>count-easy-0000 (count_color_shape, off_by_one)</h3>
-<img src="failures/count-easy-0000.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
-<p>- Q: How many pink stars are in the image?</p>
-<p>- Ground truth: 3 | model (random): 4.0</p>
-<p>- Knobs: {&quot;n_objects&quot;: 3, &quot;n_colors&quot;: 2, &quot;size_range&quot;: [26, 34], &quot;clutter_lines&quot;: 0, &quot;noise_sigma&quot;: 0}</p>
-<h3>count-easy-0001 (count_shape, near_miss)</h3>
-<img src="failures/count-easy-0001.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
-<p>- Q: How many stars are in the image (any colour)?</p>
-<p>- Ground truth: 1 | model (random): 3.0</p>
-<p>- Knobs: {&quot;n_objects&quot;: 4, &quot;n_colors&quot;: 2, &quot;size_range&quot;: [26, 34], &quot;clutter_lines&quot;: 0, &quot;noise_sigma&quot;: 0}</p>
-<h3>line-easy-0002 (trend, wrong_choice)</h3>
-<img src="failures/line-easy-0002.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
-<p>- Q: Overall, is the line increasing or decreasing from the first year to the last?</p>
+<p>- Ground truth: 6:30 | model (random): 1:09</p>
+<p>- Knobs: {&quot;numerals&quot;: &quot;none&quot;, &quot;minute_ticks&quot;: false, &quot;second_hand&quot;: true, &quot;minute_step&quot;: 1, &quot;hand_length_ratio&quot;: 0.79}</p>
+<h3>clock-hard-0000 (read_time, wrong_value)</h3>
+<img src="failures/clock-hard-0000.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- Q: What time does this analog clock show?</p>
+<p>- Ground truth: 5:52 | model (random): 9:09</p>
+<p>- Knobs: {&quot;numerals&quot;: &quot;none&quot;, &quot;minute_ticks&quot;: false, &quot;second_hand&quot;: true, &quot;minute_step&quot;: 1, &quot;hand_length_ratio&quot;: 0.79}</p>
+<h3>count-hard-0000 (count_color_shape, wrong_value)</h3>
+<img src="failures/count-hard-0000.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- Q: How many brown circles are in the image?</p>
+<p>- Ground truth: 1 | model (random): 12</p>
+<p>- Knobs: {&quot;n_objects&quot;: 25, &quot;n_colors&quot;: 5, &quot;size_range&quot;: [10, 26], &quot;clutter_lines&quot;: 12, &quot;noise_sigma&quot;: 12}</p>
+<h3>count-hard-0001 (count_shape, wrong_value)</h3>
+<img src="failures/count-hard-0001.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- Q: How many squares are in the image (any colour)?</p>
+<p>- Ground truth: 3 | model (random): 6</p>
+<p>- Knobs: {&quot;n_objects&quot;: 21, &quot;n_colors&quot;: 5, &quot;size_range&quot;: [10, 26], &quot;clutter_lines&quot;: 12, &quot;noise_sigma&quot;: 12}</p>
+<h3>line-hard-0000 (argmax, wrong_choice)</h3>
+<img src="failures/line-hard-0000.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- Q: In which year does the South series reach its highest value?</p>
+<p>- Ground truth: 2013 | model (random): 2009</p>
+<p>- Knobs: {&quot;n_points&quot;: 14, &quot;n_series&quot;: 3, &quot;min_step&quot;: 3, &quot;markers&quot;: false, &quot;gridlines&quot;: false, &quot;peak_gap&quot;: 3}</p>
+<h3>line-hard-0002 (trend, wrong_choice)</h3>
+<img src="failures/line-hard-0002.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- Q: Overall, is the South series increasing or decreasing from the first year to the last?</p>
 <p>- Ground truth: decreasing | model (random): increasing</p>
-<p>- Knobs: {&quot;n_points&quot;: 5, &quot;n_series&quot;: 1, &quot;min_step&quot;: 8, &quot;markers&quot;: true, &quot;gridlines&quot;: true, &quot;peak_gap&quot;: 10}</p>
-<h3>line-easy-0001 (value_read, near_miss)</h3>
-<img src="failures/line-easy-0001.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
-<p>- Q: What is the value of the line in 1998?</p>
-<p>- Ground truth: 73 | model (random): 65.6831911103396</p>
-<p>- Knobs: {&quot;n_points&quot;: 5, &quot;n_series&quot;: 1, &quot;min_step&quot;: 8, &quot;markers&quot;: true, &quot;gridlines&quot;: true, &quot;peak_gap&quot;: 10}</p>
-<h3>pie-easy-0002 (percent_read, wrong_value)</h3>
-<img src="failures/pie-easy-0002.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
-<p>- Q: Approximately what percentage of the pie is Plum?</p>
-<p>- Ground truth: 50 | model (random): 93.06715254717164</p>
-<p>- Knobs: {&quot;n_slices&quot;: 4, &quot;gap_pp&quot;: 14, &quot;label_mode&quot;: &quot;pct&quot;, &quot;similar_colors&quot;: false, &quot;start_angle&quot;: 27.9}</p>
-<h3>pie-easy-0001 (smallest, wrong_choice)</h3>
-<img src="failures/pie-easy-0001.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- Knobs: {&quot;n_points&quot;: 15, &quot;n_series&quot;: 3, &quot;min_step&quot;: 3, &quot;markers&quot;: false, &quot;gridlines&quot;: false, &quot;peak_gap&quot;: 3}</p>
+<h3>pie-hard-0000 (largest, wrong_choice)</h3>
+<img src="failures/pie-hard-0000.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- Q: Which category has the largest slice of the pie?</p>
+<p>- Ground truth: Grape | model (random): Lemon</p>
+<p>- Knobs: {&quot;n_slices&quot;: 8, &quot;gap_pp&quot;: 3, &quot;label_mode&quot;: &quot;legend&quot;, &quot;similar_colors&quot;: true, &quot;start_angle&quot;: 265.2}</p>
+<h3>pie-hard-0001 (smallest, wrong_choice)</h3>
+<img src="failures/pie-hard-0001.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
 <p>- Q: Which category has the smallest slice of the pie?</p>
-<p>- Ground truth: Plum | model (random): Apricot</p>
-<p>- Knobs: {&quot;n_slices&quot;: 3, &quot;gap_pp&quot;: 10, &quot;label_mode&quot;: &quot;pct&quot;, &quot;similar_colors&quot;: false, &quot;start_angle&quot;: 329.3}</p>
-<h3>spatial-easy-0000 (left_of, wrong_choice)</h3>
-<img src="failures/spatial-easy-0000.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
-<p>- Q: Is the blue square to the left of the black square?</p>
-<p>- Ground truth: no | model (random): yes</p>
-<p>- Knobs: {&quot;n_objects&quot;: 3, &quot;min_margin_px&quot;: 90, &quot;similar_colors&quot;: false, &quot;noise_sigma&quot;: 0}</p>
-<h3>spatial-easy-0002 (extreme, wrong_choice)</h3>
-<img src="failures/spatial-easy-0002.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- Ground truth: Papaya | model (random): Melon</p>
+<p>- Knobs: {&quot;n_slices&quot;: 8, &quot;gap_pp&quot;: 3, &quot;label_mode&quot;: &quot;legend&quot;, &quot;similar_colors&quot;: true, &quot;start_angle&quot;: 9.7}</p>
+<h3>spatial-hard-0000 (left_of, wrong_choice)</h3>
+<img src="failures/spatial-hard-0000.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- Q: Is the light blue square to the left of the red square?</p>
+<p>- Ground truth: yes | model (random): no</p>
+<p>- Knobs: {&quot;n_objects&quot;: 7, &quot;min_margin_px&quot;: 18, &quot;similar_colors&quot;: true, &quot;noise_sigma&quot;: 8}</p>
+<h3>spatial-hard-0002 (extreme, wrong_choice)</h3>
+<img src="failures/spatial-hard-0002.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
 <p>- Q: What is the colour of the rightmost object?</p>
-<p>- Ground truth: black | model (random): red</p>
-<p>- Knobs: {&quot;n_objects&quot;: 3, &quot;min_margin_px&quot;: 90, &quot;similar_colors&quot;: false, &quot;noise_sigma&quot;: 0}</p>
-<h3>table-easy-0000 (lookup, wrong_value)</h3>
-<img src="failures/table-easy-0000.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
-<p>- Q: In the table, what is the Visitors value for Jaipur?</p>
-<p>- Ground truth: 30 | model (random): 11.0</p>
-<p>- Knobs: {&quot;n_rows&quot;: 4, &quot;n_cols&quot;: 2, &quot;font_px&quot;: 20, &quot;digits&quot;: 2, &quot;rotation_deg&quot;: 0.0, &quot;blur&quot;: 0.0, &quot;noise_sigma&quot;: 0, &quot;zebra&quot;: false}</p>
-<h3>table-easy-0001 (argmax_col, wrong_choice)</h3>
-<img src="failures/table-easy-0001.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
-<p>- Q: Which city has the highest Orders?</p>
-<p>- Ground truth: Delhi | model (random): Shimla</p>
-<p>- Knobs: {&quot;n_rows&quot;: 3, &quot;n_cols&quot;: 3, &quot;font_px&quot;: 20, &quot;digits&quot;: 2, &quot;rotation_deg&quot;: 0.0, &quot;blur&quot;: 0.0, &quot;noise_sigma&quot;: 0, &quot;zebra&quot;: false}</p>
+<p>- Ground truth: dark blue | model (random): red</p>
+<p>- Knobs: {&quot;n_objects&quot;: 7, &quot;min_margin_px&quot;: 18, &quot;similar_colors&quot;: true, &quot;noise_sigma&quot;: 8}</p>
+<h3>table-hard-0000 (lookup, wrong_value)</h3>
+<img src="failures/table-hard-0000.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- Q: In the table, what is the Rating value for Jaipur?</p>
+<p>- Ground truth: 1936 | model (random): 9</p>
+<p>- Knobs: {&quot;n_rows&quot;: 11, &quot;n_cols&quot;: 5, &quot;font_px&quot;: 11, &quot;digits&quot;: 4, &quot;rotation_deg&quot;: -0.97, &quot;blur&quot;: 0.7, &quot;noise_sigma&quot;: 8, &quot;zebra&quot;: true}</p>
+<h3>table-hard-0001 (argmax_col, wrong_choice)</h3>
+<img src="failures/table-hard-0001.png" style="max-width:640px;border:1px solid #ddd;margin:6px 0">
+<p>- Q: Which city has the highest Revenue?</p>
+<p>- Ground truth: Shimla | model (random): Patna</p>
+<p>- Knobs: {&quot;n_rows&quot;: 10, &quot;n_cols&quot;: 5, &quot;font_px&quot;: 11, &quot;digits&quot;: 4, &quot;rotation_deg&quot;: -5.03, &quot;blur&quot;: 0.7, &quot;noise_sigma&quot;: 8, &quot;zebra&quot;: true}</p>
 <h2>Dataset self-validation</h2>
 <p>- Reproducible from seed (byte-identical PNG + same answer): 252/252</p>
 <p>- Oracle re-check passed: 252/252</p>

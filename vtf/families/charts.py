@@ -21,6 +21,7 @@ TAB = ["#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd", "#8c564b", "#e377c
        "#bcbd22", "#17becf", "#393b79", "#ad494a", "#637939", "#7b4173", "#e7ba52", "#3182bd"]
 CATS = ["Apple", "Mango", "Kiwi", "Peach", "Plum", "Grape", "Lemon", "Lime", "Cherry", "Melon",
         "Guava", "Papaya", "Fig", "Pear", "Banana", "Orange", "Apricot", "Olive"]
+EXTRA_CATS = ["Lychee", "Quince", "Durian", "Sapota", "Jamun", "Kokum", "Amla", "Bael"]  # only for >18 bars
 SERIES = ["North", "South", "East", "West"]
 MIN_PX_GAP = 2.0  # minimum visual separation for a comparison to count as unambiguous
 
@@ -35,6 +36,7 @@ BAR_PRESETS = {
     "easy": dict(n=(3, 5), gap=(0.15, 0.30), rot=[0], grid=True, same_color_p=0.0, horiz_p=0.0),
     "medium": dict(n=(6, 8), gap=(0.05, 0.10), rot=[0, 30], grid=True, same_color_p=0.5, horiz_p=0.3),
     "hard": dict(n=(10, 14), gap=(0.015, 0.04), rot=[60, 90], grid=False, same_color_p=1.0, horiz_p=0.5),
+    "extreme": dict(n=(18, 24), gap=(0.008, 0.015), rot=[90], grid=False, same_color_p=1.0, horiz_p=0.5),
 }
 
 
@@ -45,7 +47,7 @@ def bar_scene(rng, difficulty):
     rot = int(rng.choice(p["rot"]))
     same = bool(rng.random() < p["same_color_p"])
     horiz = bool(rng.random() < p["horiz_p"])
-    labels = list(rng.choice(CATS, size=n, replace=False))
+    labels = list(rng.choice(CATS if n <= len(CATS) else CATS + EXTRA_CATS, size=n, replace=False))
     M = int(rng.integers(60, 96))
     g = max(1, int(round(gap * M)))
     m = int(rng.integers(5, 21))
@@ -200,6 +202,7 @@ LINE_PRESETS = {
     "easy": dict(n=(5, 7), series=(1, 1), step=(8, 14), markers=True, grid=True, gap=10),
     "medium": dict(n=(8, 11), series=(2, 2), step=(5, 10), markers=True, grid=True, gap=5),
     "hard": dict(n=(13, 16), series=(3, 3), step=(3, 7), markers=False, grid=False, gap=3),
+    "extreme": dict(n=(20, 24), series=(4, 4), step=(2, 5), markers=False, grid=False, gap=2),
 }
 
 
@@ -341,6 +344,7 @@ PIE_PRESETS = {
     "easy": dict(n=(3, 4), gap=(10, 18), labels="pct", similar=False),
     "medium": dict(n=(5, 6), gap=(4, 7), labels="names", similar=False),
     "hard": dict(n=(7, 8), gap=(2, 3), labels="legend", similar=True),
+    "extreme": dict(n=(9, 10), gap=(1, 2), labels="legend", similar=True),
 }
 
 

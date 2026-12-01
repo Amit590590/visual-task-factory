@@ -1,0 +1,2094 @@
+{
+  "overall": {
+    "n": 252,
+    "correct": 241,
+    "acc": 0.9563,
+    "ci95": [
+      0.924,
+      0.975
+    ]
+  },
+  "by_family": {
+    "bar": {
+      "n": 36,
+      "correct": 36,
+      "acc": 1.0,
+      "ci95": [
+        0.904,
+        1.0
+      ]
+    },
+    "clock": {
+      "n": 36,
+      "correct": 28,
+      "acc": 0.7778,
+      "ci95": [
+        0.619,
+        0.883
+      ]
+    },
+    "count": {
+      "n": 36,
+      "correct": 35,
+      "acc": 0.9722,
+      "ci95": [
+        0.858,
+        0.995
+      ]
+    },
+    "line": {
+      "n": 36,
+      "correct": 36,
+      "acc": 1.0,
+      "ci95": [
+        0.904,
+        1.0
+      ]
+    },
+    "pie": {
+      "n": 36,
+      "correct": 34,
+      "acc": 0.9444,
+      "ci95": [
+        0.819,
+        0.985
+      ]
+    },
+    "spatial": {
+      "n": 36,
+      "correct": 36,
+      "acc": 1.0,
+      "ci95": [
+        0.904,
+        1.0
+      ]
+    },
+    "table": {
+      "n": 36,
+      "correct": 36,
+      "acc": 1.0,
+      "ci95": [
+        0.904,
+        1.0
+      ]
+    }
+  },
+  "by_difficulty": {
+    "easy": {
+      "n": 84,
+      "correct": 82,
+      "acc": 0.9762,
+      "ci95": [
+        0.917,
+        0.993
+      ]
+    },
+    "medium": {
+      "n": 84,
+      "correct": 80,
+      "acc": 0.9524,
+      "ci95": [
+        0.884,
+        0.981
+      ]
+    },
+    "hard": {
+      "n": 84,
+      "correct": 79,
+      "acc": 0.9405,
+      "ci95": [
+        0.868,
+        0.974
+      ]
+    }
+  },
+  "by_family_difficulty": {
+    "bar": {
+      "easy": {
+        "n": 12,
+        "correct": 12,
+        "acc": 1.0,
+        "ci95": [
+          0.757,
+          1.0
+        ]
+      },
+      "medium": {
+        "n": 12,
+        "correct": 12,
+        "acc": 1.0,
+        "ci95": [
+          0.757,
+          1.0
+        ]
+      },
+      "hard": {
+        "n": 12,
+        "correct": 12,
+        "acc": 1.0,
+        "ci95": [
+          0.757,
+          1.0
+        ]
+      }
+    },
+    "clock": {
+      "easy": {
+        "n": 12,
+        "correct": 10,
+        "acc": 0.8333,
+        "ci95": [
+          0.552,
+          0.953
+        ]
+      },
+      "medium": {
+        "n": 12,
+        "correct": 8,
+        "acc": 0.6667,
+        "ci95": [
+          0.391,
+          0.862
+        ]
+      },
+      "hard": {
+        "n": 12,
+        "correct": 10,
+        "acc": 0.8333,
+        "ci95": [
+          0.552,
+          0.953
+        ]
+      }
+    },
+    "count": {
+      "easy": {
+        "n": 12,
+        "correct": 12,
+        "acc": 1.0,
+        "ci95": [
+          0.757,
+          1.0
+        ]
+      },
+      "medium": {
+        "n": 12,
+        "correct": 12,
+        "acc": 1.0,
+        "ci95": [
+          0.757,
+          1.0
+        ]
+      },
+      "hard": {
+        "n": 12,
+        "correct": 11,
+        "acc": 0.9167,
+        "ci95": [
+          0.646,
+          0.985
+        ]
+      }
+    },
+    "line": {
+      "easy": {
+        "n": 12,
+        "correct": 12,
+        "acc": 1.0,
+        "ci95": [
+          0.757,
+          1.0
+        ]
+      },
+      "medium": {
+        "n": 12,
+        "correct": 12,
+        "acc": 1.0,
+        "ci95": [
+          0.757,
+          1.0
+        ]
+      },
+      "hard": {
+        "n": 12,
+        "correct": 12,
+        "acc": 1.0,
+        "ci95": [
+          0.757,
+          1.0
+        ]
+      }
+    },
+    "pie": {
+      "easy": {
+        "n": 12,
+        "correct": 12,
+        "acc": 1.0,
+        "ci95": [
+          0.757,
+          1.0
+        ]
+      },
+      "medium": {
+        "n": 12,
+        "correct": 12,
+        "acc": 1.0,
+        "ci95": [
+          0.757,
+          1.0
+        ]
+      },
+      "hard": {
+        "n": 12,
+        "correct": 10,
+        "acc": 0.8333,
+        "ci95": [
+          0.552,
+          0.953
+        ]
+      }
+    },
+    "spatial": {
+      "easy": {
+        "n": 12,
+        "correct": 12,
+        "acc": 1.0,
+        "ci95": [
+          0.757,
+          1.0
+        ]
+      },
+      "medium": {
+        "n": 12,
+        "correct": 12,
+        "acc": 1.0,
+        "ci95": [
+          0.757,
+          1.0
+        ]
+      },
+      "hard": {
+        "n": 12,
+        "correct": 12,
+        "acc": 1.0,
+        "ci95": [
+          0.757,
+          1.0
+        ]
+      }
+    },
+    "table": {
+      "easy": {
+        "n": 12,
+        "correct": 12,
+        "acc": 1.0,
+        "ci95": [
+          0.757,
+          1.0
+        ]
+      },
+      "medium": {
+        "n": 12,
+        "correct": 12,
+        "acc": 1.0,
+        "ci95": [
+          0.757,
+          1.0
+        ]
+      },
+      "hard": {
+        "n": 12,
+        "correct": 12,
+        "acc": 1.0,
+        "ci95": [
+          0.757,
+          1.0
+        ]
+      }
+    }
+  },
+  "by_qtype": {
+    "bar": {
+      "argmax": {
+        "n": 9,
+        "correct": 9,
+        "acc": 1.0,
+        "ci95": [
+          0.701,
+          1.0
+        ]
+      },
+      "argmin": {
+        "n": 9,
+        "correct": 9,
+        "acc": 1.0,
+        "ci95": [
+          0.701,
+          1.0
+        ]
+      },
+      "compare": {
+        "n": 6,
+        "correct": 6,
+        "acc": 1.0,
+        "ci95": [
+          0.61,
+          1.0
+        ]
+      },
+      "count_above": {
+        "n": 6,
+        "correct": 6,
+        "acc": 1.0,
+        "ci95": [
+          0.61,
+          1.0
+        ]
+      },
+      "value_read": {
+        "n": 6,
+        "correct": 6,
+        "acc": 1.0,
+        "ci95": [
+          0.61,
+          1.0
+        ]
+      }
+    },
+    "clock": {
+      "read_time": {
+        "n": 36,
+        "correct": 28,
+        "acc": 0.7778,
+        "ci95": [
+          0.619,
+          0.883
+        ]
+      }
+    },
+    "count": {
+      "count_color": {
+        "n": 9,
+        "correct": 9,
+        "acc": 1.0,
+        "ci95": [
+          0.701,
+          1.0
+        ]
+      },
+      "count_color_shape": {
+        "n": 9,
+        "correct": 9,
+        "acc": 1.0,
+        "ci95": [
+          0.701,
+          1.0
+        ]
+      },
+      "count_shape": {
+        "n": 9,
+        "correct": 9,
+        "acc": 1.0,
+        "ci95": [
+          0.701,
+          1.0
+        ]
+      },
+      "count_total": {
+        "n": 9,
+        "correct": 8,
+        "acc": 0.8889,
+        "ci95": [
+          0.565,
+          0.98
+        ]
+      }
+    },
+    "line": {
+      "argmax": {
+        "n": 9,
+        "correct": 9,
+        "acc": 1.0,
+        "ci95": [
+          0.701,
+          1.0
+        ]
+      },
+      "count_rises": {
+        "n": 9,
+        "correct": 9,
+        "acc": 1.0,
+        "ci95": [
+          0.701,
+          1.0
+        ]
+      },
+      "trend": {
+        "n": 9,
+        "correct": 9,
+        "acc": 1.0,
+        "ci95": [
+          0.701,
+          1.0
+        ]
+      },
+      "value_read": {
+        "n": 9,
+        "correct": 9,
+        "acc": 1.0,
+        "ci95": [
+          0.701,
+          1.0
+        ]
+      }
+    },
+    "pie": {
+      "compare": {
+        "n": 9,
+        "correct": 9,
+        "acc": 1.0,
+        "ci95": [
+          0.701,
+          1.0
+        ]
+      },
+      "largest": {
+        "n": 9,
+        "correct": 8,
+        "acc": 0.8889,
+        "ci95": [
+          0.565,
+          0.98
+        ]
+      },
+      "percent_read": {
+        "n": 9,
+        "correct": 9,
+        "acc": 1.0,
+        "ci95": [
+          0.701,
+          1.0
+        ]
+      },
+      "smallest": {
+        "n": 9,
+        "correct": 8,
+        "acc": 0.8889,
+        "ci95": [
+          0.565,
+          0.98
+        ]
+      }
+    },
+    "spatial": {
+      "above": {
+        "n": 9,
+        "correct": 9,
+        "acc": 1.0,
+        "ci95": [
+          0.701,
+          1.0
+        ]
+      },
+      "extreme": {
+        "n": 9,
+        "correct": 9,
+        "acc": 1.0,
+        "ci95": [
+          0.701,
+          1.0
+        ]
+      },
+      "left_of": {
+        "n": 9,
+        "correct": 9,
+        "acc": 1.0,
+        "ci95": [
+          0.701,
+          1.0
+        ]
+      },
+      "nearest": {
+        "n": 9,
+        "correct": 9,
+        "acc": 1.0,
+        "ci95": [
+          0.701,
+          1.0
+        ]
+      }
+    },
+    "table": {
+      "argmax_col": {
+        "n": 12,
+        "correct": 12,
+        "acc": 1.0,
+        "ci95": [
+          0.757,
+          1.0
+        ]
+      },
+      "count_gt": {
+        "n": 12,
+        "correct": 12,
+        "acc": 1.0,
+        "ci95": [
+          0.757,
+          1.0
+        ]
+      },
+      "lookup": {
+        "n": 12,
+        "correct": 12,
+        "acc": 1.0,
+        "ci95": [
+          0.757,
+          1.0
+        ]
+      }
+    }
+  },
+  "failure_modes": {
+    "bar": {},
+    "clock": {
+      "near_miss": 4,
+      "wrong_hour": 4
+    },
+    "count": {
+      "near_miss": 1
+    },
+    "line": {},
+    "pie": {
+      "wrong_choice": 2
+    },
+    "spatial": {},
+    "table": {}
+  },
+  "knob_effects": {
+    "bar": {
+      "gap_frac": {
+        "0.0181-0.0512667": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "0.0512667-0.114433": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "0.114433-0.2791": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        }
+      },
+      "gap_units": {
+        "1-3.66667": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "3.66667-9": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "9-21": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        }
+      },
+      "gridlines": {
+        "false": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "true": {
+          "n": 24,
+          "correct": 24,
+          "acc": 1.0,
+          "ci95": [
+            0.862,
+            1.0
+          ]
+        }
+      },
+      "horizontal": {
+        "false": {
+          "n": 25,
+          "correct": 25,
+          "acc": 1.0,
+          "ci95": [
+            0.867,
+            1.0
+          ]
+        },
+        "true": {
+          "n": 11,
+          "correct": 11,
+          "acc": 1.0,
+          "ci95": [
+            0.741,
+            1.0
+          ]
+        }
+      },
+      "label_rotation": {
+        "0": {
+          "n": 18,
+          "correct": 18,
+          "acc": 1.0,
+          "ci95": [
+            0.824,
+            1.0
+          ]
+        },
+        "30": {
+          "n": 6,
+          "correct": 6,
+          "acc": 1.0,
+          "ci95": [
+            0.61,
+            1.0
+          ]
+        },
+        "60": {
+          "n": 5,
+          "correct": 5,
+          "acc": 1.0,
+          "ci95": [
+            0.566,
+            1.0
+          ]
+        },
+        "90": {
+          "n": 7,
+          "correct": 7,
+          "acc": 1.0,
+          "ci95": [
+            0.646,
+            1.0
+          ]
+        }
+      },
+      "n_bars": {
+        "3-5.66667": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "5.66667-8.66667": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "8.66667-14": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        }
+      },
+      "same_color": {
+        "false": {
+          "n": 16,
+          "correct": 16,
+          "acc": 1.0,
+          "ci95": [
+            0.806,
+            1.0
+          ]
+        },
+        "true": {
+          "n": 20,
+          "correct": 20,
+          "acc": 1.0,
+          "ci95": [
+            0.839,
+            1.0
+          ]
+        }
+      }
+    },
+    "clock": {
+      "hand_length_ratio": {
+        "0.61": {
+          "n": 12,
+          "correct": 10,
+          "acc": 0.8333,
+          "ci95": [
+            0.552,
+            0.953
+          ]
+        },
+        "0.65": {
+          "n": 12,
+          "correct": 8,
+          "acc": 0.6667,
+          "ci95": [
+            0.391,
+            0.862
+          ]
+        },
+        "0.79": {
+          "n": 12,
+          "correct": 10,
+          "acc": 0.8333,
+          "ci95": [
+            0.552,
+            0.953
+          ]
+        }
+      },
+      "minute_step": {
+        "1": {
+          "n": 24,
+          "correct": 18,
+          "acc": 0.75,
+          "ci95": [
+            0.551,
+            0.88
+          ]
+        },
+        "5": {
+          "n": 12,
+          "correct": 10,
+          "acc": 0.8333,
+          "ci95": [
+            0.552,
+            0.953
+          ]
+        }
+      },
+      "minute_ticks": {
+        "false": {
+          "n": 12,
+          "correct": 10,
+          "acc": 0.8333,
+          "ci95": [
+            0.552,
+            0.953
+          ]
+        },
+        "true": {
+          "n": 24,
+          "correct": 18,
+          "acc": 0.75,
+          "ci95": [
+            0.551,
+            0.88
+          ]
+        }
+      },
+      "numerals": {
+        "\"all\"": {
+          "n": 12,
+          "correct": 10,
+          "acc": 0.8333,
+          "ci95": [
+            0.552,
+            0.953
+          ]
+        },
+        "\"none\"": {
+          "n": 12,
+          "correct": 10,
+          "acc": 0.8333,
+          "ci95": [
+            0.552,
+            0.953
+          ]
+        },
+        "\"quarters\"": {
+          "n": 12,
+          "correct": 8,
+          "acc": 0.6667,
+          "ci95": [
+            0.391,
+            0.862
+          ]
+        }
+      },
+      "second_hand": {
+        "false": {
+          "n": 24,
+          "correct": 18,
+          "acc": 0.75,
+          "ci95": [
+            0.551,
+            0.88
+          ]
+        },
+        "true": {
+          "n": 12,
+          "correct": 10,
+          "acc": 0.8333,
+          "ci95": [
+            0.552,
+            0.953
+          ]
+        }
+      }
+    },
+    "count": {
+      "clutter_lines": {
+        "0": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "12": {
+          "n": 12,
+          "correct": 11,
+          "acc": 0.9167,
+          "ci95": [
+            0.646,
+            0.985
+          ]
+        },
+        "4": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        }
+      },
+      "n_colors": {
+        "2": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "3": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "5": {
+          "n": 12,
+          "correct": 11,
+          "acc": 0.9167,
+          "ci95": [
+            0.646,
+            0.985
+          ]
+        }
+      },
+      "n_objects": {
+        "3-7.33333": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "7.33333-14.6667": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "14.6667-25": {
+          "n": 12,
+          "correct": 11,
+          "acc": 0.9167,
+          "ci95": [
+            0.646,
+            0.985
+          ]
+        }
+      },
+      "noise_sigma": {
+        "0": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "12": {
+          "n": 12,
+          "correct": 11,
+          "acc": 0.9167,
+          "ci95": [
+            0.646,
+            0.985
+          ]
+        },
+        "6": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        }
+      },
+      "size_range": {
+        "[10, 26]": {
+          "n": 12,
+          "correct": 11,
+          "acc": 0.9167,
+          "ci95": [
+            0.646,
+            0.985
+          ]
+        },
+        "[16, 30]": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "[26, 34]": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        }
+      }
+    },
+    "line": {
+      "gridlines": {
+        "false": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "true": {
+          "n": 24,
+          "correct": 24,
+          "acc": 1.0,
+          "ci95": [
+            0.862,
+            1.0
+          ]
+        }
+      },
+      "markers": {
+        "false": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "true": {
+          "n": 24,
+          "correct": 24,
+          "acc": 1.0,
+          "ci95": [
+            0.862,
+            1.0
+          ]
+        }
+      },
+      "min_step": {
+        "3": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "5": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "8": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        }
+      },
+      "n_points": {
+        "5-7.66667": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "7.66667-11.6667": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "11.6667-16": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        }
+      },
+      "n_series": {
+        "1": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "2": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "3": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        }
+      },
+      "peak_gap": {
+        "10": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "3": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "5": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        }
+      }
+    },
+    "pie": {
+      "gap_pp": {
+        "2-3.66667": {
+          "n": 12,
+          "correct": 10,
+          "acc": 0.8333,
+          "ci95": [
+            0.552,
+            0.953
+          ]
+        },
+        "3.66667-8": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "8-17": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        }
+      },
+      "label_mode": {
+        "\"legend\"": {
+          "n": 12,
+          "correct": 10,
+          "acc": 0.8333,
+          "ci95": [
+            0.552,
+            0.953
+          ]
+        },
+        "\"names\"": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "\"pct\"": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        }
+      },
+      "n_slices": {
+        "3-4.66667": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "4.66667-6.33333": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "6.33333-8": {
+          "n": 12,
+          "correct": 10,
+          "acc": 0.8333,
+          "ci95": [
+            0.552,
+            0.953
+          ]
+        }
+      },
+      "similar_colors": {
+        "false": {
+          "n": 24,
+          "correct": 24,
+          "acc": 1.0,
+          "ci95": [
+            0.862,
+            1.0
+          ]
+        },
+        "true": {
+          "n": 12,
+          "correct": 10,
+          "acc": 0.8333,
+          "ci95": [
+            0.552,
+            0.953
+          ]
+        }
+      },
+      "start_angle": {
+        "9.7-125.9": {
+          "n": 12,
+          "correct": 11,
+          "acc": 0.9167,
+          "ci95": [
+            0.646,
+            0.985
+          ]
+        },
+        "125.9-233.733": {
+          "n": 12,
+          "correct": 11,
+          "acc": 0.9167,
+          "ci95": [
+            0.646,
+            0.985
+          ]
+        },
+        "233.733-329.3": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        }
+      }
+    },
+    "spatial": {
+      "min_margin_px": {
+        "18": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "45": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "90": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        }
+      },
+      "n_objects": {
+        "3": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "5": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "7": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        }
+      },
+      "noise_sigma": {
+        "0": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "4": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "8": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        }
+      },
+      "similar_colors": {
+        "false": {
+          "n": 24,
+          "correct": 24,
+          "acc": 1.0,
+          "ci95": [
+            0.862,
+            1.0
+          ]
+        },
+        "true": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        }
+      }
+    },
+    "table": {
+      "blur": {
+        "0.0": {
+          "n": 24,
+          "correct": 24,
+          "acc": 1.0,
+          "ci95": [
+            0.862,
+            1.0
+          ]
+        },
+        "0.7": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        }
+      },
+      "digits": {
+        "2": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "3": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "4": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        }
+      },
+      "font_px": {
+        "11": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "15": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "20": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        }
+      },
+      "n_cols": {
+        "2-3.66667": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "3.66667-4.33333": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "4.33333-6": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        }
+      },
+      "n_rows": {
+        "3-4.66667": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "4.66667-7.66667": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "7.66667-11": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        }
+      },
+      "noise_sigma": {
+        "0": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "4": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "8": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        }
+      },
+      "rotation_deg": {
+        "-5.07--0.166667": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "-0.166667-0": {
+          "n": 13,
+          "correct": 13,
+          "acc": 1.0,
+          "ci95": [
+            0.772,
+            1.0
+          ]
+        },
+        "0-5.45": {
+          "n": 11,
+          "correct": 11,
+          "acc": 1.0,
+          "ci95": [
+            0.741,
+            1.0
+          ]
+        }
+      },
+      "zebra": {
+        "false": {
+          "n": 12,
+          "correct": 12,
+          "acc": 1.0,
+          "ci95": [
+            0.757,
+            1.0
+          ]
+        },
+        "true": {
+          "n": 24,
+          "correct": 24,
+          "acc": 1.0,
+          "ci95": [
+            0.862,
+            1.0
+          ]
+        }
+      }
+    }
+  },
+  "models_used": {
+    "gemini-3.5-flash-lite": 252
+  },
+  "api_errors": 0,
+  "latency_s": {
+    "median": 1.8,
+    "p90": 5.6
+  },
+  "baseline": {
+    "run": "runs/random",
+    "overall": {
+      "n": 252,
+      "correct": 33,
+      "acc": 0.131,
+      "ci95": [
+        0.095,
+        0.178
+      ]
+    },
+    "by_family": {
+      "bar": {
+        "n": 36,
+        "correct": 5,
+        "acc": 0.1389,
+        "ci95": [
+          0.061,
+          0.287
+        ]
+      },
+      "clock": {
+        "n": 36,
+        "correct": 0,
+        "acc": 0.0,
+        "ci95": [
+          0.0,
+          0.096
+        ]
+      },
+      "count": {
+        "n": 36,
+        "correct": 3,
+        "acc": 0.0833,
+        "ci95": [
+          0.029,
+          0.218
+        ]
+      },
+      "line": {
+        "n": 36,
+        "correct": 5,
+        "acc": 0.1389,
+        "ci95": [
+          0.061,
+          0.287
+        ]
+      },
+      "pie": {
+        "n": 36,
+        "correct": 7,
+        "acc": 0.1944,
+        "ci95": [
+          0.098,
+          0.35
+        ]
+      },
+      "spatial": {
+        "n": 36,
+        "correct": 9,
+        "acc": 0.25,
+        "ci95": [
+          0.138,
+          0.411
+        ]
+      },
+      "table": {
+        "n": 36,
+        "correct": 4,
+        "acc": 0.1111,
+        "ci95": [
+          0.044,
+          0.253
+        ]
+      }
+    }
+  },
+  "dataset_stats": {
+    "n_tasks": 252,
+    "families": {
+      "bar": {
+        "n": 36,
+        "qtypes": {
+          "argmax": 9,
+          "argmin": 9,
+          "value_read": 6,
+          "compare": 6,
+          "count_above": 6
+        },
+        "difficulties": {
+          "easy": 12,
+          "medium": 12,
+          "hard": 12
+        },
+        "unique_images": 36,
+        "unique_questions": 19,
+        "mean_pairwise_ahash_dist": 52.8,
+        "min_pairwise_ahash_dist": 4,
+        "distinct_answers": 25,
+        "choice_answer_position_hist": {
+          "0": 12,
+          "1": 4,
+          "2": 1,
+          "3": 2,
+          "4": 2,
+          "5": 1,
+          "6": 1,
+          "7": 1
+        }
+      },
+      "line": {
+        "n": 36,
+        "qtypes": {
+          "argmax": 9,
+          "value_read": 9,
+          "trend": 9,
+          "count_rises": 9
+        },
+        "difficulties": {
+          "easy": 12,
+          "medium": 12,
+          "hard": 12
+        },
+        "unique_images": 36,
+        "unique_questions": 21,
+        "mean_pairwise_ahash_dist": 56.4,
+        "min_pairwise_ahash_dist": 3,
+        "distinct_answers": 24,
+        "choice_answer_position_hist": {
+          "0": 8,
+          "1": 6,
+          "4": 1,
+          "10": 1,
+          "13": 2
+        }
+      },
+      "pie": {
+        "n": 36,
+        "qtypes": {
+          "largest": 9,
+          "smallest": 9,
+          "percent_read": 9,
+          "compare": 9
+        },
+        "difficulties": {
+          "easy": 12,
+          "medium": 12,
+          "hard": 12
+        },
+        "unique_images": 36,
+        "unique_questions": 17,
+        "mean_pairwise_ahash_dist": 28.0,
+        "min_pairwise_ahash_dist": 0,
+        "distinct_answers": 20,
+        "choice_answer_position_hist": {
+          "0": 6,
+          "1": 6,
+          "2": 8,
+          "3": 4,
+          "5": 1,
+          "7": 2
+        }
+      },
+      "clock": {
+        "n": 36,
+        "qtypes": {
+          "read_time": 36
+        },
+        "difficulties": {
+          "easy": 12,
+          "medium": 12,
+          "hard": 12
+        },
+        "unique_images": 36,
+        "unique_questions": 1,
+        "mean_pairwise_ahash_dist": 37.3,
+        "min_pairwise_ahash_dist": 6,
+        "distinct_answers": 35,
+        "choice_answer_position_hist": {}
+      },
+      "table": {
+        "n": 36,
+        "qtypes": {
+          "lookup": 12,
+          "argmax_col": 12,
+          "count_gt": 12
+        },
+        "difficulties": {
+          "easy": 12,
+          "medium": 12,
+          "hard": 12
+        },
+        "unique_images": 36,
+        "unique_questions": 29,
+        "mean_pairwise_ahash_dist": 81.1,
+        "min_pairwise_ahash_dist": 5,
+        "distinct_answers": 27,
+        "choice_answer_position_hist": {
+          "0": 3,
+          "1": 2,
+          "2": 3,
+          "4": 2,
+          "6": 1,
+          "8": 1
+        }
+      },
+      "count": {
+        "n": 36,
+        "qtypes": {
+          "count_color_shape": 9,
+          "count_shape": 9,
+          "count_color": 9,
+          "count_total": 9
+        },
+        "difficulties": {
+          "easy": 12,
+          "medium": 12,
+          "hard": 12
+        },
+        "unique_images": 36,
+        "unique_questions": 16,
+        "mean_pairwise_ahash_dist": 81.2,
+        "min_pairwise_ahash_dist": 34,
+        "distinct_answers": 12,
+        "choice_answer_position_hist": {}
+      },
+      "spatial": {
+        "n": 36,
+        "qtypes": {
+          "left_of": 9,
+          "above": 9,
+          "extreme": 9,
+          "nearest": 9
+        },
+        "difficulties": {
+          "easy": 12,
+          "medium": 12,
+          "hard": 12
+        },
+        "unique_images": 36,
+        "unique_questions": 30,
+        "mean_pairwise_ahash_dist": 55.7,
+        "min_pairwise_ahash_dist": 20,
+        "distinct_answers": 12,
+        "choice_answer_position_hist": {
+          "0": 10,
+          "1": 19,
+          "2": 4,
+          "3": 2,
+          "4": 1
+        }
+      }
+    },
+    "generation": {
+      "seed": 2026,
+      "n_per_family_difficulty": 12,
+      "attempts": {
+        "bar": 49,
+        "line": 48,
+        "pie": 38,
+        "clock": 37,
+        "table": 37,
+        "count": 36,
+        "spatial": 45
+      },
+      "rejections": {
+        "bar": {
+          "bar:no-room": 13
+        },
+        "line": {
+          "ambiguous:trend": 4,
+          "ambiguous:argmax": 5,
+          "line:occluded-vertices": 2,
+          "line:value-not-visible": 1
+        },
+        "pie": {
+          "duplicate": 2
+        },
+        "clock": {
+          "clock:hands-overlap": 1
+        },
+        "table": {
+          "ambiguous:count_gt": 1
+        },
+        "count": {},
+        "spatial": {
+          "ambiguous:left_of": 1,
+          "ambiguous:extreme": 3,
+          "ambiguous:nearest": 5
+        }
+      },
+      "acceptance_rate": {
+        "bar": 0.735,
+        "line": 0.75,
+        "pie": 0.947,
+        "clock": 0.973,
+        "table": 0.973,
+        "count": 1.0,
+        "spatial": 0.8
+      }
+    }
+  },
+  "validation": {
+    "n": 252,
+    "reproducible": 252,
+    "file_hash_ok": 252,
+    "oracle_pass": 252,
+    "mutation_caught": 252,
+    "failures": [],
+    "mutation_by_qtype": {
+      "bar/argmax": "9/9",
+      "bar/argmin": "9/9",
+      "bar/compare": "6/6",
+      "bar/count_above": "6/6",
+      "bar/value_read": "6/6",
+      "clock/read_time": "36/36",
+      "count/count_color": "9/9",
+      "count/count_color_shape": "9/9",
+      "count/count_shape": "9/9",
+      "count/count_total": "9/9",
+      "line/argmax": "9/9",
+      "line/count_rises": "9/9",
+      "line/trend": "9/9",
+      "line/value_read": "9/9",
+      "pie/compare": "9/9",
+      "pie/largest": "9/9",
+      "pie/percent_read": "9/9",
+      "pie/smallest": "9/9",
+      "spatial/above": "9/9",
+      "spatial/extreme": "9/9",
+      "spatial/left_of": "9/9",
+      "spatial/nearest": "9/9",
+      "table/argmax_col": "12/12",
+      "table/count_gt": "12/12",
+      "table/lookup": "12/12"
+    }
+  },
+  "example_failures": [
+    {
+      "task_id": "clock-hard-0005",
+      "family": "clock",
+      "difficulty": "hard",
+      "qtype": "read_time",
+      "question": "What time does this analog clock show?",
+      "truth": "2:23",
+      "parsed": "1:23",
+      "failure_mode": "wrong_hour",
+      "model": "gemini-3.5-flash-lite",
+      "knobs": {
+        "numerals": "none",
+        "minute_ticks": false,
+        "second_hand": true,
+        "minute_step": 1,
+        "hand_length_ratio": 0.79
+      },
+      "image": "failures/clock-hard-0005.png",
+      "reasoning_tail": "nearly 24 minutes, located at the 23-minute mark).\n3. **Second hand (thin red hand):** Points towards the 11-minute mark (roughly 11 or 12 minutes). \n\nLooking closely at the minute hand, it is pointing at 23 minutes. The hour hand is past 1. \n\nTherefore, the time is approximately 1:23.\n\nANSWER: 1:23"
+    },
+    {
+      "task_id": "clock-hard-0009",
+      "family": "clock",
+      "difficulty": "hard",
+      "qtype": "read_time",
+      "question": "What time does this analog clock show?",
+      "truth": "2:33",
+      "parsed": "1:35",
+      "failure_mode": "wrong_hour",
+      "model": "gemini-3.5-flash-lite",
+      "knobs": {
+        "numerals": "none",
+        "minute_ticks": false,
+        "second_hand": true,
+        "minute_step": 1,
+        "hand_length_ratio": 0.79
+      },
+      "image": "failures/clock-hard-0009.png",
+      "reasoning_tail": "y indicating 1 o'clock).\n2. **Minute hand (longer, thick black hand):** It is pointing directly at the 7. Each number on the clock represents 5 minutes, so $7 \\times 5 = 35$ minutes.\n3. **Second hand (thin red hand):** It is pointing at the 4 (20 seconds).\n\nTherefore, the time is 1:35.\n\nANSWER: 1:35"
+    },
+    {
+      "task_id": "count-hard-0007",
+      "family": "count",
+      "difficulty": "hard",
+      "qtype": "count_total",
+      "question": "How many coloured shapes are there in total? (Ignore any thin grey lines.)",
+      "truth": 21,
+      "parsed": 24,
+      "failure_mode": "near_miss",
+      "model": "gemini-3.5-flash-lite",
+      "knobs": {
+        "n_objects": 21,
+        "n_colors": 5,
+        "size_range": [
+          10,
+          26
+        ],
+        "clutter_lines": 12,
+        "noise_sigma": 12
+      },
+      "image": "failures/count-hard-0007.png",
+      "reasoning_tail": ":** 1 (middle-bottom)\n10. **Purple star:** 1 (bottom)\n11. **Yellow circles:** 3 (middle-left large, middle, lower-right small)\n12. **Pink circles:** 2 (upper-left, bottom-right)\n13. **Purple circle:** 1 (middle-right)\n\nTotal count = 3 + 2 + 2 + 2 + 2 + 3 + 1 + 1 + 1 + 1 + 3 + 2 + 1 = 24.\n\nANSWER: 24"
+    },
+    {
+      "task_id": "pie-hard-0001",
+      "family": "pie",
+      "difficulty": "hard",
+      "qtype": "smallest",
+      "question": "Which category has the smallest slice of the pie?",
+      "truth": "Papaya",
+      "parsed": "Cherry",
+      "failure_mode": "wrong_choice",
+      "model": "gemini-3.5-flash-lite",
+      "knobs": {
+        "n_slices": 8,
+        "gap_pp": 3,
+        "label_mode": "legend",
+        "similar_colors": true,
+        "start_angle": 9.7
+      },
+      "image": "failures/pie-hard-0001.png",
+      "reasoning_tail": "tom left)\n6. Fig (medium-light blue, bottom middle)\n7. Kiwi (light blue, top middle)\n8. Cherry (dark blue, small slice bottom right)\n\nChecking the legend colors and the slices:\nThe smallest visible wedge is the dark blue slice at roughly the 4 o'clock position, labeled as **Cherry**.\n\nANSWER: Cherry"
+    },
+    {
+      "task_id": "pie-hard-0008",
+      "family": "pie",
+      "difficulty": "hard",
+      "qtype": "largest",
+      "question": "Which category has the largest slice of the pie?",
+      "truth": "Lemon",
+      "parsed": "Grape",
+      "failure_mode": "wrong_choice",
+      "model": "gemini-3.5-flash-lite",
+      "knobs": {
+        "n_slices": 8,
+        "gap_pp": 2,
+        "label_mode": "legend",
+        "similar_colors": true,
+        "start_angle": 168.9
+      },
+      "image": "failures/pie-hard-0008.png",
+      "reasoning_tail": "To find the category with the largest slice of the pie, we look for the section with the greatest area. \n\nLooking at the pie chart and its legend:\n- The darkest blue slice at the top (Grape) is visually the largest single segment.\n\nANSWER: Grape"
+    }
+  ]
+}

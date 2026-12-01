@@ -15,6 +15,8 @@ CLOCK_PRESETS = {
     "easy": dict(numerals="all", minute_ticks=True, second_hand=False, step=5, tol=0, hour_len=0.50, min_len=0.82),
     "medium": dict(numerals="quarters", minute_ticks=True, second_hand=False, step=1, tol=1, hour_len=0.52, min_len=0.80),
     "hard": dict(numerals="none", minute_ticks=False, second_hand=True, step=1, tol=2, hour_len=0.60, min_len=0.76),
+    "extreme": dict(numerals="none", minute_ticks=False, hour_ticks=False, second_hand=True, step=1, tol=2,
+                    hour_len=0.66, min_len=0.76),
 }
 
 
@@ -40,6 +42,8 @@ def clock_scene(rng, difficulty):
     for k in range(60):
         if k % 5 and not p["minute_ticks"]:
             continue
+        if k % 5 == 0 and not p.get("hour_ticks", True) and k % 15:
+            continue  # extreme: only the 12/3/6/9 marks remain
         a = math.radians(k * 6)
         r0 = R * (0.86 if k % 5 == 0 else 0.92)
         r1 = R * 0.97
@@ -61,7 +65,7 @@ def clock_scene(rng, difficulty):
     ans = f"{h}:{m:02d}"
     q = Question("read_time", "What time does this analog clock show?",
                  AnswerSpec("time", ans, tolerance=p["tol"]), {"hour_ang": hour_ang, "min_ang": min_ang})
-    knobs = dict(numerals=p["numerals"], minute_ticks=p["minute_ticks"], second_hand=p["second_hand"], minute_step=p["step"],
+    knobs = dict(numerals=p["numerals"], minute_ticks=p["minute_ticks"], hour_ticks=p.get("hour_ticks", True), second_hand=p["second_hand"], minute_step=p["step"],
                  hand_length_ratio=round(p["hour_len"] / p["min_len"], 2))
     return Scene(img, dict(hour=h, minute=m, second=s, hour_len=p["hour_len"], min_len=p["min_len"]), knobs, [q], {})
 
@@ -132,6 +136,7 @@ TABLE_PRESETS = {
     "easy": dict(rows=(3, 4), cols=(2, 3), font=20, digits=(10, 99), rot=0.0, blur=0.0, noise=0, gap=10),
     "medium": dict(rows=(5, 7), cols=(4, 4), font=15, digits=(100, 999), rot=2.5, blur=0.0, noise=4, gap=5),
     "hard": dict(rows=(9, 12), cols=(5, 6), font=11, digits=(1000, 9999), rot=6.0, blur=0.7, noise=8, gap=3),
+    "extreme": dict(rows=(14, 16), cols=(7, 7), font=9, digits=(10000, 99999), rot=10.0, blur=0.9, noise=10, gap=2),
 }
 
 

@@ -1,0 +1,1201 @@
+{
+  "overall": {
+    "n": 56,
+    "correct": 46,
+    "acc": 0.8214,
+    "ci95": [
+      0.702,
+      0.9
+    ]
+  },
+  "by_family": {
+    "bar": {
+      "n": 8,
+      "correct": 7,
+      "acc": 0.875,
+      "ci95": [
+        0.529,
+        0.978
+      ]
+    },
+    "clock": {
+      "n": 8,
+      "correct": 6,
+      "acc": 0.75,
+      "ci95": [
+        0.409,
+        0.929
+      ]
+    },
+    "count": {
+      "n": 8,
+      "correct": 4,
+      "acc": 0.5,
+      "ci95": [
+        0.215,
+        0.785
+      ]
+    },
+    "line": {
+      "n": 8,
+      "correct": 6,
+      "acc": 0.75,
+      "ci95": [
+        0.409,
+        0.929
+      ]
+    },
+    "pie": {
+      "n": 8,
+      "correct": 7,
+      "acc": 0.875,
+      "ci95": [
+        0.529,
+        0.978
+      ]
+    },
+    "spatial": {
+      "n": 8,
+      "correct": 8,
+      "acc": 1.0,
+      "ci95": [
+        0.676,
+        1.0
+      ]
+    },
+    "table": {
+      "n": 8,
+      "correct": 8,
+      "acc": 1.0,
+      "ci95": [
+        0.676,
+        1.0
+      ]
+    }
+  },
+  "by_difficulty": {
+    "extreme": {
+      "n": 56,
+      "correct": 46,
+      "acc": 0.8214,
+      "ci95": [
+        0.702,
+        0.9
+      ]
+    }
+  },
+  "by_family_difficulty": {
+    "bar": {
+      "extreme": {
+        "n": 8,
+        "correct": 7,
+        "acc": 0.875,
+        "ci95": [
+          0.529,
+          0.978
+        ]
+      }
+    },
+    "clock": {
+      "extreme": {
+        "n": 8,
+        "correct": 6,
+        "acc": 0.75,
+        "ci95": [
+          0.409,
+          0.929
+        ]
+      }
+    },
+    "count": {
+      "extreme": {
+        "n": 8,
+        "correct": 4,
+        "acc": 0.5,
+        "ci95": [
+          0.215,
+          0.785
+        ]
+      }
+    },
+    "line": {
+      "extreme": {
+        "n": 8,
+        "correct": 6,
+        "acc": 0.75,
+        "ci95": [
+          0.409,
+          0.929
+        ]
+      }
+    },
+    "pie": {
+      "extreme": {
+        "n": 8,
+        "correct": 7,
+        "acc": 0.875,
+        "ci95": [
+          0.529,
+          0.978
+        ]
+      }
+    },
+    "spatial": {
+      "extreme": {
+        "n": 8,
+        "correct": 8,
+        "acc": 1.0,
+        "ci95": [
+          0.676,
+          1.0
+        ]
+      }
+    },
+    "table": {
+      "extreme": {
+        "n": 8,
+        "correct": 8,
+        "acc": 1.0,
+        "ci95": [
+          0.676,
+          1.0
+        ]
+      }
+    }
+  },
+  "by_qtype": {
+    "bar": {
+      "argmax": {
+        "n": 2,
+        "correct": 2,
+        "acc": 1.0,
+        "ci95": [
+          0.342,
+          1.0
+        ]
+      },
+      "argmin": {
+        "n": 2,
+        "correct": 1,
+        "acc": 0.5,
+        "ci95": [
+          0.095,
+          0.905
+        ]
+      },
+      "compare": {
+        "n": 1,
+        "correct": 1,
+        "acc": 1.0,
+        "ci95": [
+          0.207,
+          1.0
+        ]
+      },
+      "count_above": {
+        "n": 1,
+        "correct": 1,
+        "acc": 1.0,
+        "ci95": [
+          0.207,
+          1.0
+        ]
+      },
+      "value_read": {
+        "n": 2,
+        "correct": 2,
+        "acc": 1.0,
+        "ci95": [
+          0.342,
+          1.0
+        ]
+      }
+    },
+    "clock": {
+      "read_time": {
+        "n": 8,
+        "correct": 6,
+        "acc": 0.75,
+        "ci95": [
+          0.409,
+          0.929
+        ]
+      }
+    },
+    "count": {
+      "count_color": {
+        "n": 2,
+        "correct": 1,
+        "acc": 0.5,
+        "ci95": [
+          0.095,
+          0.905
+        ]
+      },
+      "count_color_shape": {
+        "n": 2,
+        "correct": 2,
+        "acc": 1.0,
+        "ci95": [
+          0.342,
+          1.0
+        ]
+      },
+      "count_shape": {
+        "n": 2,
+        "correct": 1,
+        "acc": 0.5,
+        "ci95": [
+          0.095,
+          0.905
+        ]
+      },
+      "count_total": {
+        "n": 2,
+        "correct": 0,
+        "acc": 0.0,
+        "ci95": [
+          0.0,
+          0.658
+        ]
+      }
+    },
+    "line": {
+      "argmax": {
+        "n": 2,
+        "correct": 1,
+        "acc": 0.5,
+        "ci95": [
+          0.095,
+          0.905
+        ]
+      },
+      "count_rises": {
+        "n": 2,
+        "correct": 1,
+        "acc": 0.5,
+        "ci95": [
+          0.095,
+          0.905
+        ]
+      },
+      "trend": {
+        "n": 2,
+        "correct": 2,
+        "acc": 1.0,
+        "ci95": [
+          0.342,
+          1.0
+        ]
+      },
+      "value_read": {
+        "n": 2,
+        "correct": 2,
+        "acc": 1.0,
+        "ci95": [
+          0.342,
+          1.0
+        ]
+      }
+    },
+    "pie": {
+      "compare": {
+        "n": 2,
+        "correct": 2,
+        "acc": 1.0,
+        "ci95": [
+          0.342,
+          1.0
+        ]
+      },
+      "largest": {
+        "n": 2,
+        "correct": 1,
+        "acc": 0.5,
+        "ci95": [
+          0.095,
+          0.905
+        ]
+      },
+      "percent_read": {
+        "n": 2,
+        "correct": 2,
+        "acc": 1.0,
+        "ci95": [
+          0.342,
+          1.0
+        ]
+      },
+      "smallest": {
+        "n": 2,
+        "correct": 2,
+        "acc": 1.0,
+        "ci95": [
+          0.342,
+          1.0
+        ]
+      }
+    },
+    "spatial": {
+      "above": {
+        "n": 2,
+        "correct": 2,
+        "acc": 1.0,
+        "ci95": [
+          0.342,
+          1.0
+        ]
+      },
+      "extreme": {
+        "n": 2,
+        "correct": 2,
+        "acc": 1.0,
+        "ci95": [
+          0.342,
+          1.0
+        ]
+      },
+      "left_of": {
+        "n": 2,
+        "correct": 2,
+        "acc": 1.0,
+        "ci95": [
+          0.342,
+          1.0
+        ]
+      },
+      "nearest": {
+        "n": 2,
+        "correct": 2,
+        "acc": 1.0,
+        "ci95": [
+          0.342,
+          1.0
+        ]
+      }
+    },
+    "table": {
+      "argmax_col": {
+        "n": 3,
+        "correct": 3,
+        "acc": 1.0,
+        "ci95": [
+          0.438,
+          1.0
+        ]
+      },
+      "count_gt": {
+        "n": 2,
+        "correct": 2,
+        "acc": 1.0,
+        "ci95": [
+          0.342,
+          1.0
+        ]
+      },
+      "lookup": {
+        "n": 3,
+        "correct": 3,
+        "acc": 1.0,
+        "ci95": [
+          0.438,
+          1.0
+        ]
+      }
+    }
+  },
+  "failure_modes": {
+    "bar": {
+      "wrong_choice": 1
+    },
+    "clock": {
+      "wrong_hour": 1,
+      "near_miss": 1
+    },
+    "count": {
+      "wrong_value": 1,
+      "near_miss": 1,
+      "off_by_one": 2
+    },
+    "line": {
+      "wrong_choice": 1,
+      "off_by_one": 1
+    },
+    "pie": {
+      "wrong_choice": 1
+    },
+    "spatial": {},
+    "table": {}
+  },
+  "knob_effects": {
+    "bar": {
+      "gap_frac": {
+        "0.0086-0.00886667": {
+          "n": 3,
+          "correct": 2,
+          "acc": 0.6667,
+          "ci95": [
+            0.208,
+            0.939
+          ]
+        },
+        "0.00886667-0.0119333": {
+          "n": 2,
+          "correct": 2,
+          "acc": 1.0,
+          "ci95": [
+            0.342,
+            1.0
+          ]
+        },
+        "0.0119333-0.014": {
+          "n": 3,
+          "correct": 3,
+          "acc": 1.0,
+          "ci95": [
+            0.438,
+            1.0
+          ]
+        }
+      },
+      "horizontal": {
+        "false": {
+          "n": 3,
+          "correct": 3,
+          "acc": 1.0,
+          "ci95": [
+            0.438,
+            1.0
+          ]
+        },
+        "true": {
+          "n": 5,
+          "correct": 4,
+          "acc": 0.8,
+          "ci95": [
+            0.376,
+            0.964
+          ]
+        }
+      },
+      "n_bars": {
+        "21": {
+          "n": 3,
+          "correct": 3,
+          "acc": 1.0,
+          "ci95": [
+            0.438,
+            1.0
+          ]
+        },
+        "22": {
+          "n": 1,
+          "correct": 1,
+          "acc": 1.0,
+          "ci95": [
+            0.207,
+            1.0
+          ]
+        },
+        "23": {
+          "n": 2,
+          "correct": 1,
+          "acc": 0.5,
+          "ci95": [
+            0.095,
+            0.905
+          ]
+        },
+        "24": {
+          "n": 2,
+          "correct": 2,
+          "acc": 1.0,
+          "ci95": [
+            0.342,
+            1.0
+          ]
+        }
+      }
+    },
+    "clock": {},
+    "count": {
+      "n_objects": {
+        "30-33.6667": {
+          "n": 3,
+          "correct": 2,
+          "acc": 0.6667,
+          "ci95": [
+            0.208,
+            0.939
+          ]
+        },
+        "33.6667-36.6667": {
+          "n": 2,
+          "correct": 0,
+          "acc": 0.0,
+          "ci95": [
+            0.0,
+            0.658
+          ]
+        },
+        "36.6667-42": {
+          "n": 3,
+          "correct": 2,
+          "acc": 0.6667,
+          "ci95": [
+            0.208,
+            0.939
+          ]
+        }
+      }
+    },
+    "line": {
+      "n_points": {
+        "20-20.3333": {
+          "n": 3,
+          "correct": 3,
+          "acc": 1.0,
+          "ci95": [
+            0.438,
+            1.0
+          ]
+        },
+        "20.3333-22.6667": {
+          "n": 2,
+          "correct": 1,
+          "acc": 0.5,
+          "ci95": [
+            0.095,
+            0.905
+          ]
+        },
+        "22.6667-24": {
+          "n": 3,
+          "correct": 2,
+          "acc": 0.6667,
+          "ci95": [
+            0.208,
+            0.939
+          ]
+        }
+      }
+    },
+    "pie": {
+      "gap_pp": {
+        "1": {
+          "n": 5,
+          "correct": 5,
+          "acc": 1.0,
+          "ci95": [
+            0.566,
+            1.0
+          ]
+        },
+        "2": {
+          "n": 3,
+          "correct": 2,
+          "acc": 0.6667,
+          "ci95": [
+            0.208,
+            0.939
+          ]
+        }
+      },
+      "n_slices": {
+        "10": {
+          "n": 6,
+          "correct": 5,
+          "acc": 0.8333,
+          "ci95": [
+            0.436,
+            0.97
+          ]
+        },
+        "9": {
+          "n": 2,
+          "correct": 2,
+          "acc": 1.0,
+          "ci95": [
+            0.342,
+            1.0
+          ]
+        }
+      },
+      "start_angle": {
+        "87.8-115.233": {
+          "n": 3,
+          "correct": 3,
+          "acc": 1.0,
+          "ci95": [
+            0.438,
+            1.0
+          ]
+        },
+        "115.233-223.933": {
+          "n": 2,
+          "correct": 2,
+          "acc": 1.0,
+          "ci95": [
+            0.342,
+            1.0
+          ]
+        },
+        "223.933-347.9": {
+          "n": 3,
+          "correct": 2,
+          "acc": 0.6667,
+          "ci95": [
+            0.208,
+            0.939
+          ]
+        }
+      }
+    },
+    "spatial": {},
+    "table": {
+      "n_rows": {
+        "14": {
+          "n": 1,
+          "correct": 1,
+          "acc": 1.0,
+          "ci95": [
+            0.207,
+            1.0
+          ]
+        },
+        "15": {
+          "n": 4,
+          "correct": 4,
+          "acc": 1.0,
+          "ci95": [
+            0.51,
+            1.0
+          ]
+        },
+        "16": {
+          "n": 3,
+          "correct": 3,
+          "acc": 1.0,
+          "ci95": [
+            0.438,
+            1.0
+          ]
+        }
+      },
+      "rotation_deg": {
+        "-9.73-0.646667": {
+          "n": 3,
+          "correct": 3,
+          "acc": 1.0,
+          "ci95": [
+            0.438,
+            1.0
+          ]
+        },
+        "0.646667-6.12667": {
+          "n": 2,
+          "correct": 2,
+          "acc": 1.0,
+          "ci95": [
+            0.342,
+            1.0
+          ]
+        },
+        "6.12667-7.92": {
+          "n": 3,
+          "correct": 3,
+          "acc": 1.0,
+          "ci95": [
+            0.438,
+            1.0
+          ]
+        }
+      }
+    }
+  },
+  "models_used": {
+    "gemini-3.5-flash-lite": 56
+  },
+  "api_errors": 0,
+  "latency_s": {
+    "median": 1.8,
+    "p90": 2.7
+  },
+  "baseline": {
+    "run": "runs/random-stress",
+    "overall": {
+      "n": 56,
+      "correct": 7,
+      "acc": 0.125,
+      "ci95": [
+        0.062,
+        0.236
+      ]
+    },
+    "by_family": {
+      "bar": {
+        "n": 8,
+        "correct": 0,
+        "acc": 0.0,
+        "ci95": [
+          0.0,
+          0.324
+        ]
+      },
+      "clock": {
+        "n": 8,
+        "correct": 0,
+        "acc": 0.0,
+        "ci95": [
+          0.0,
+          0.324
+        ]
+      },
+      "count": {
+        "n": 8,
+        "correct": 1,
+        "acc": 0.125,
+        "ci95": [
+          0.022,
+          0.471
+        ]
+      },
+      "line": {
+        "n": 8,
+        "correct": 1,
+        "acc": 0.125,
+        "ci95": [
+          0.022,
+          0.471
+        ]
+      },
+      "pie": {
+        "n": 8,
+        "correct": 1,
+        "acc": 0.125,
+        "ci95": [
+          0.022,
+          0.471
+        ]
+      },
+      "spatial": {
+        "n": 8,
+        "correct": 3,
+        "acc": 0.375,
+        "ci95": [
+          0.137,
+          0.694
+        ]
+      },
+      "table": {
+        "n": 8,
+        "correct": 1,
+        "acc": 0.125,
+        "ci95": [
+          0.022,
+          0.471
+        ]
+      }
+    }
+  },
+  "dataset_stats": {
+    "n_tasks": 56,
+    "families": {
+      "bar": {
+        "n": 8,
+        "qtypes": {
+          "argmax": 2,
+          "argmin": 2,
+          "value_read": 2,
+          "compare": 1,
+          "count_above": 1
+        },
+        "difficulties": {
+          "extreme": 8
+        },
+        "unique_images": 8,
+        "unique_questions": 6,
+        "mean_pairwise_ahash_dist": 51.1,
+        "min_pairwise_ahash_dist": 18,
+        "distinct_answers": 8,
+        "choice_answer_position_hist": {
+          "0": 1,
+          "5": 1,
+          "6": 1,
+          "9": 1,
+          "17": 1
+        }
+      },
+      "line": {
+        "n": 8,
+        "qtypes": {
+          "argmax": 2,
+          "value_read": 2,
+          "trend": 2,
+          "count_rises": 2
+        },
+        "difficulties": {
+          "extreme": 8
+        },
+        "unique_images": 8,
+        "unique_questions": 8,
+        "mean_pairwise_ahash_dist": 47.4,
+        "min_pairwise_ahash_dist": 29,
+        "distinct_answers": 8,
+        "choice_answer_position_hist": {
+          "0": 1,
+          "1": 2,
+          "22": 1
+        }
+      },
+      "pie": {
+        "n": 8,
+        "qtypes": {
+          "largest": 2,
+          "smallest": 2,
+          "percent_read": 2,
+          "compare": 2
+        },
+        "difficulties": {
+          "extreme": 8
+        },
+        "unique_images": 8,
+        "unique_questions": 6,
+        "mean_pairwise_ahash_dist": 7.7,
+        "min_pairwise_ahash_dist": 3,
+        "distinct_answers": 7,
+        "choice_answer_position_hist": {
+          "0": 3,
+          "1": 1,
+          "4": 1,
+          "8": 1
+        }
+      },
+      "clock": {
+        "n": 8,
+        "qtypes": {
+          "read_time": 8
+        },
+        "difficulties": {
+          "extreme": 8
+        },
+        "unique_images": 8,
+        "unique_questions": 1,
+        "mean_pairwise_ahash_dist": 32.8,
+        "min_pairwise_ahash_dist": 19,
+        "distinct_answers": 8,
+        "choice_answer_position_hist": {}
+      },
+      "table": {
+        "n": 8,
+        "qtypes": {
+          "lookup": 3,
+          "argmax_col": 3,
+          "count_gt": 2
+        },
+        "difficulties": {
+          "extreme": 8
+        },
+        "unique_images": 8,
+        "unique_questions": 7,
+        "mean_pairwise_ahash_dist": 59.9,
+        "min_pairwise_ahash_dist": 8,
+        "distinct_answers": 8,
+        "choice_answer_position_hist": {
+          "2": 1,
+          "5": 1,
+          "10": 1
+        }
+      },
+      "count": {
+        "n": 8,
+        "qtypes": {
+          "count_color_shape": 2,
+          "count_shape": 2,
+          "count_color": 2,
+          "count_total": 2
+        },
+        "difficulties": {
+          "extreme": 8
+        },
+        "unique_images": 8,
+        "unique_questions": 5,
+        "mean_pairwise_ahash_dist": 104.6,
+        "min_pairwise_ahash_dist": 94,
+        "distinct_answers": 6,
+        "choice_answer_position_hist": {}
+      },
+      "spatial": {
+        "n": 8,
+        "qtypes": {
+          "left_of": 2,
+          "above": 2,
+          "extreme": 2,
+          "nearest": 2
+        },
+        "difficulties": {
+          "extreme": 8
+        },
+        "unique_images": 8,
+        "unique_questions": 8,
+        "mean_pairwise_ahash_dist": 64.6,
+        "min_pairwise_ahash_dist": 55,
+        "distinct_answers": 6,
+        "choice_answer_position_hist": {
+          "0": 1,
+          "1": 4,
+          "5": 1,
+          "6": 1,
+          "7": 1
+        }
+      }
+    },
+    "generation": {
+      "seed": 99,
+      "n_per_family_difficulty": 8,
+      "attempts": {
+        "bar": 8,
+        "line": 11,
+        "pie": 8,
+        "clock": 10,
+        "table": 8,
+        "count": 15,
+        "spatial": 8
+      },
+      "rejections": {
+        "bar": {},
+        "line": {
+          "line:occluded-vertices": 1,
+          "ambiguous:argmax": 2
+        },
+        "pie": {},
+        "clock": {
+          "clock:hands-overlap": 2
+        },
+        "table": {},
+        "count": {
+          "count:segmentation": 7
+        },
+        "spatial": {}
+      },
+      "acceptance_rate": {
+        "bar": 1.0,
+        "line": 0.727,
+        "pie": 1.0,
+        "clock": 0.8,
+        "table": 1.0,
+        "count": 0.533,
+        "spatial": 1.0
+      }
+    }
+  },
+  "validation": {
+    "n": 56,
+    "reproducible": 56,
+    "file_hash_ok": 56,
+    "oracle_pass": 56,
+    "mutation_caught": 56,
+    "failures": [],
+    "mutation_by_qtype": {
+      "bar/argmax": "2/2",
+      "bar/argmin": "2/2",
+      "bar/compare": "1/1",
+      "bar/count_above": "1/1",
+      "bar/value_read": "2/2",
+      "clock/read_time": "8/8",
+      "count/count_color": "2/2",
+      "count/count_color_shape": "2/2",
+      "count/count_shape": "2/2",
+      "count/count_total": "2/2",
+      "line/argmax": "2/2",
+      "line/count_rises": "2/2",
+      "line/trend": "2/2",
+      "line/value_read": "2/2",
+      "pie/compare": "2/2",
+      "pie/largest": "2/2",
+      "pie/percent_read": "2/2",
+      "pie/smallest": "2/2",
+      "spatial/above": "2/2",
+      "spatial/extreme": "2/2",
+      "spatial/left_of": "2/2",
+      "spatial/nearest": "2/2",
+      "table/argmax_col": "3/3",
+      "table/count_gt": "2/2",
+      "table/lookup": "3/3"
+    }
+  },
+  "example_failures": [
+    {
+      "task_id": "bar-extreme-0006",
+      "family": "bar",
+      "difficulty": "extreme",
+      "qtype": "argmin",
+      "question": "Which product has the lowest value in this bar chart?",
+      "truth": "Kokum",
+      "parsed": "Lychee",
+      "failure_mode": "wrong_choice",
+      "model": "gemini-3.5-flash-lite",
+      "knobs": {
+        "n_bars": 23,
+        "gap_frac": 0.0087,
+        "gap_units": 1,
+        "label_rotation": 90,
+        "gridlines": false,
+        "same_color": true,
+        "horizontal": true
+      },
+      "image": "failures/bar-extreme-0006.png",
+      "reasoning_tail": "s at the bottom, its bar looks to be about 6 units. Kokum is slightly higher, also around 6 units. Let's double check if \"Kokum\" is listed and \"Lychee\" is listed. Both are options. Let's choose **Lychee** as it represents the minimum at the bottom, or **Kokum**. Let's provide Lychee.\n\nANSWER: Lychee"
+    },
+    {
+      "task_id": "clock-extreme-0001",
+      "family": "clock",
+      "difficulty": "extreme",
+      "qtype": "read_time",
+      "question": "What time does this analog clock show?",
+      "truth": "12:28",
+      "parsed": "1:26",
+      "failure_mode": "wrong_hour",
+      "model": "gemini-3.5-flash-lite",
+      "knobs": {
+        "numerals": "none",
+        "minute_ticks": false,
+        "hour_ticks": false,
+        "second_hand": true,
+        "minute_step": 1,
+        "hand_length_ratio": 0.87
+      },
+      "image": "failures/clock-extreme-0001.png",
+      "reasoning_tail": "ed thin hand is pointing nearly straight up, slightly to the left of 12 (around 59 seconds or 12:59).\n\nLet's re-read standard minimalist clock styles:\n- Hour hand: pointing at 1.\n- Minute hand: pointing at roughly 26-27 minutes.\n- Specifically, the time shown is approximately **1:26**.\n\nANSWER: 1:26"
+    },
+    {
+      "task_id": "clock-extreme-0006",
+      "family": "clock",
+      "difficulty": "extreme",
+      "qtype": "read_time",
+      "question": "What time does this analog clock show?",
+      "truth": "7:02",
+      "parsed": "7:05",
+      "failure_mode": "near_miss",
+      "model": "gemini-3.5-flash-lite",
+      "knobs": {
+        "numerals": "none",
+        "minute_ticks": false,
+        "hour_ticks": false,
+        "second_hand": true,
+        "minute_step": 1,
+        "hand_length_ratio": 0.87
+      },
+      "image": "failures/clock-extreme-0006.png",
+      "reasoning_tail": "nting 5 minutes). Looking closely at the markings:\n   - There are tick marks at 12, 3, 6, and 9. \n   - The long hand is pointing about 1/12th of the way clockwise from 12, which corresponds to the **1** on a standard clock face (5 minutes).\n\nSo the time shown is approximately **7:05**.\n\nANSWER: 7:05"
+    },
+    {
+      "task_id": "count-extreme-0002",
+      "family": "count",
+      "difficulty": "extreme",
+      "qtype": "count_color",
+      "question": "How many orange shapes are in the image?",
+      "truth": 5,
+      "parsed": 9,
+      "failure_mode": "wrong_value",
+      "model": "gemini-3.5-flash-lite",
+      "knobs": {
+        "n_objects": 30,
+        "n_colors": 6,
+        "size_range": [
+          8,
+          18
+        ],
+        "clutter_lines": 20,
+        "noise_sigma": 16
+      },
+      "image": "failures/count-extreme-0002.png",
+      "reasoning_tail": "`).\n7. **Orange triangle** in the lower-middle (`{\"point\": [727, 584]}`).\n8. **Orange square** near the middle-right-lower (`{\"point\": [611, 725]}`).\n9. **Yellowish-orange triangle** near the lower-right (`{\"point\": [823, 876]}`).\n\nCounting them up, there are **9** orange shapes in total.\n\nANSWER: 9"
+    },
+    {
+      "task_id": "count-extreme-0003",
+      "family": "count",
+      "difficulty": "extreme",
+      "qtype": "count_total",
+      "question": "How many coloured shapes are there in total? (Ignore any thin grey lines.)",
+      "truth": 35,
+      "parsed": 32,
+      "failure_mode": "near_miss",
+      "model": "gemini-3.5-flash-lite",
+      "knobs": {
+        "n_objects": 35,
+        "n_colors": 6,
+        "size_range": [
+          8,
+          18
+        ],
+        "clutter_lines": 20,
+        "noise_sigma": 16
+      },
+      "image": "failures/count-extreme-0003.png",
+      "reasoning_tail": "-right)\n30. Yellow star (lower-right)\n31. Green triangle (lower-right)\n32. Pink circle (bottom-right)\n33. Brown star (bottom-right)\n34. Red square (bottom-right)\n35. Green triangle (top-right)\n36. Pink triangle (mid-right, higher)\n\nCounting carefully, there are exactly 32 colored shapes.\n\nANSWER: 32"
+    },
+    {
+      "task_id": "line-extreme-0004",
+      "family": "line",
+      "difficulty": "extreme",
+      "qtype": "argmax",
+      "question": "In which year does the North series reach its highest value?",
+      "truth": "2010",
+      "parsed": "2011",
+      "failure_mode": "wrong_choice",
+      "model": "gemini-3.5-flash-lite",
+      "knobs": {
+        "n_points": 24,
+        "n_series": 4,
+        "min_step": 2,
+        "markers": false,
+        "gridlines": false,
+        "peak_gap": 2
+      },
+      "image": "failures/line-extreme-0004.png",
+      "reasoning_tail": "o find the year in which the North series (represented by the red line) reaches its highest value, we can look at the peaks of the red line on the graph. \n\n- Looking at the graph, the highest point for the red line (North) occurs in the year **2011**, where it reaches approximately 84.\n\nANSWER: 2011"
+    },
+    {
+      "task_id": "line-extreme-0003",
+      "family": "line",
+      "difficulty": "extreme",
+      "qtype": "count_rises",
+      "question": "In how many years did the North series go up compared with the previous year?",
+      "truth": 17,
+      "parsed": 16,
+      "failure_mode": "off_by_one",
+      "model": "gemini-3.5-flash-lite",
+      "knobs": {
+        "n_points": 22,
+        "n_series": 4,
+        "min_step": 2,
+        "markers": false,
+        "gridlines": false,
+        "peak_gap": 2
+      },
+      "image": "failures/line-extreme-0003.png",
+      "reasoning_tail": "wn: 44 -> 42)\n18. **2020**: 46 (Up: 42 -> 46) **[13]**\n19. **2021**: 50 (Up: 46 -> 50) **[14]**\n20. **2022**: 55 (Up: 50 -> 55) **[15]**\n21. **2023**: 60 (Up: 55 -> 60) **[16]**\n\nCounting all the instances where the value increased compared to the previous year gives a total of 16 times.\n\nANSWER: 16"
+    },
+    {
+      "task_id": "pie-extreme-0000",
+      "family": "pie",
+      "difficulty": "extreme",
+      "qtype": "largest",
+      "question": "Which category has the largest slice of the pie?",
+      "truth": "Apple",
+      "parsed": "Pear",
+      "failure_mode": "wrong_choice",
+      "model": "gemini-3.5-flash-lite",
+      "knobs": {
+        "n_slices": 10,
+        "gap_pp": 2,
+        "label_mode": "legend",
+        "similar_colors": true,
+        "start_angle": 347.9
+      },
+      "image": "failures/pie-extreme-0000.png",
+      "reasoning_tail": "To find the category with the largest slice of the pie, we look at the pie chart and the corresponding legend. \n\nThe largest slice is located in the bottom-left/lower-center area (colored with a medium-dark blue). Tracing this color to the legend, we see that it corresponds to \"Pear\".\n\nANSWER: Pear"
+    }
+  ]
+}
